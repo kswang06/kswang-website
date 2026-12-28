@@ -1,0 +1,1221 @@
+.hero {
+  position: relative;
+  isolation: isolate;
+  min-height: 35rem;
+  background:
+    radial-gradient(ellipse at 72% 78%, #803e64, transparent 55%),
+    linear-gradient(#10142d, #282b55 60%, #a65563);
+}
+
+.city {
+  /* Cameo keyframes share this timeline, with separate windows for each scene. */
+  --cameo-loop: 120s;
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.city::before {
+  position: absolute;
+  right: 15%;
+  bottom: 25%;
+  width: clamp(5rem, 15vw, 11rem);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: #ffbf9a;
+  box-shadow: 0 0 4rem #ff9a8266;
+  content: "";
+}
+
+.layer {
+  position: absolute;
+  inset: auto -6% 0;
+  display: flex;
+  align-items: end;
+  gap: 0.6%;
+  height: 48%;
+  color: #50415e;
+  --sunlit-mix: 23%;
+}
+
+.layer:nth-child(2) {
+  inset-inline: -2% -10%;
+  height: 38%;
+  color: #2c2947;
+  --sunlit-mix: 17%;
+}
+
+.layer:nth-child(3) {
+  inset-inline: -10% -3%;
+  height: 30%;
+  color: #191b30;
+  --sunlit-mix: 12%;
+}
+
+.building {
+  position: relative;
+  flex: 1;
+  background: linear-gradient(
+    105deg,
+    color-mix(in srgb, currentColor 78%, #13172f),
+    currentColor 58%,
+    color-mix(in srgb, currentColor, #cf8e8c var(--sunlit-mix))
+  );
+  border-top: 2px solid #f9bda22b;
+}
+
+.building:nth-child(3n) {
+  flex: 1.3;
+}
+
+.building::after {
+  position: absolute;
+  inset: 1rem 15% 0.4rem;
+  background: radial-gradient(ellipse 2px 3px at center, #ffd49c 90%, transparent)
+    0 0 / 13px 16px;
+  opacity: 0.4;
+  content: "";
+}
+
+.building:nth-child(4n)::after {
+  animation: windows 7s infinite alternate;
+}
+
+.avengersLot {
+  position: relative;
+  flex: 0 0 clamp(5rem, 14vw, 8.75rem);
+}
+
+.building.avengersTower {
+  height: 100%;
+  border-top: 0;
+  background:
+    linear-gradient(90deg, #79828b, #b4aaa1) 0 50% / 100% 1px no-repeat,
+    linear-gradient(90deg, #62666d, #aaa39c) 0 46% / 100% 2px no-repeat,
+    repeating-linear-gradient(0deg, transparent 0 17px, #9aa7b2 17px 18px),
+    linear-gradient(90deg, #28556b 0%, #376477 65%, #566f7e 100%);
+  clip-path: polygon(
+    0 100%, 3% 0, 21% 0,
+    23% 16%, 28% 21%, 34% 26%, 41% 29%,
+    51% 30%, 64% 31%, 78% 32%, 82% 33%,
+    80% 39%, 77% 46%,
+    100% 46%, 100% 50%,
+    71% 50%, 94% 100%
+  );
+}
+
+.building.avengersTower::before {
+  position: absolute;
+  inset: 0;
+  background:
+    repeating-linear-gradient(90deg, transparent 0 7px, #344356 7px 9px),
+    repeating-linear-gradient(0deg, transparent 0 8px, #344356 8px 10px),
+    linear-gradient(90deg, #142131, #24384a);
+  clip-path: polygon(
+    69% 50%, 91% 100%, 30% 100%, 31% 83%, 35% 75%,
+    42% 68%, 50% 61%, 59% 55%
+  );
+  content: "";
+}
+
+.building.avengersTower::after {
+  inset: 0;
+  background: #b0b5ba;
+  clip-path: polygon(
+    69% 50%, 59% 55%, 50% 61%, 42% 68%, 35% 75%, 31% 83%,
+    30% 100%, 28% 100%, 29% 83%, 33% 75%, 40% 68%, 48% 61%,
+    58% 55%, 68% 50%, 70% 50%
+  );
+  opacity: 1;
+  animation: none;
+}
+
+.towerRoofTrim {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(90deg, #a8adb2, #c9bfb7);
+  clip-path: polygon(
+    0 100%, 3% 0, 21% 0, 23% 16%, 28% 21%, 34% 26%,
+    41% 29%, 51% 30%, 64% 31%, 78% 32%, 82% 33%,
+    80% 39%, 77% 46%, 100% 46%, 100% 46.6%, 75% 46.6%,
+    78% 39%, 80% 34%, 64% 32%, 51% 31%, 40% 30%, 33% 27%,
+    27% 22%, 21% 17%, 19% 1%, 5% 1%, 2% 100%
+  );
+}
+
+.towerTopCap {
+  position: absolute;
+  z-index: 2;
+  top: 0;
+  left: 3%;
+  width: 18%;
+  height: 3px;
+  background: #c8cbd0;
+}
+
+.towerEdge {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(90deg, #91a9bd, #c9b5a9);
+  clip-path: polygon(68% 50%, 71% 50%, 94% 100%, 91% 100%);
+}
+
+.avengersEmblem {
+  position: absolute;
+  top: 35%;
+  left: 17%;
+  width: clamp(1rem, 2.4vw, 1.65rem);
+  aspect-ratio: 1;
+  border: 2px solid #bdc6ce;
+  border-radius: 50%;
+  background: #1d293a;
+  filter: drop-shadow(1px 0 #9ba5ae) drop-shadow(-1px 0 #9ba5ae);
+}
+
+.avengersEmblem::after {
+  position: absolute;
+  inset: -19%;
+  background: #73c7ef;
+  clip-path: polygon(
+    0 98%, 51% 4%, 72% 4%, 78% 52%, 87% 52%, 100% 65%,
+    87% 78%, 81% 78%, 84% 89%, 65% 89%, 62% 71%,
+    36% 71%, 21% 98%, 0 98%, 45% 55%, 59% 55%, 55% 34%, 45% 55%
+  );
+  content: "";
+}
+
+.building.baxterBuilding {
+  flex: 0 0 clamp(3.5rem, 11vw, 7rem);
+  border-top: 0;
+  background: linear-gradient(100deg, #343e5a, #46556e 62%, #8c757c 94%, #a48980);
+  clip-path: polygon(
+    0 100%, 10% 89%, 19% 74%, 25% 54%, 29% 30%, 31% 0,
+    34% 4%, 40% 6%, 50% 7%, 60% 6%, 66% 4%, 69% 0,
+    71% 30%, 75% 54%, 81% 74%, 90% 89%, 100% 100%
+  );
+}
+
+.building.baxterBuilding::before {
+  position: absolute;
+  inset: 5% 32% 23%;
+  border-radius: 0 0 48% 48% / 0 0 26% 26%;
+  background:
+    linear-gradient(0deg, transparent 64%, #1a222f 64% 70%, transparent 70%),
+    repeating-linear-gradient(0deg, transparent 0 7px, #8ebbd438 7px 8px),
+    linear-gradient(90deg, #20415b, #316380);
+  content: "";
+}
+
+.building.baxterBuilding::after {
+  inset: auto 24% 0;
+  height: 16%;
+  border: 2px solid #293d51;
+  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
+  background: #24465f;
+  opacity: 1;
+  animation: none;
+}
+
+.baxterEmblem {
+  position: absolute;
+  top: 12%;
+  left: 50%;
+  translate: -50%;
+  display: grid;
+  width: clamp(0.9rem, 2vw, 1.6rem);
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid #92b7cd;
+  border-radius: 50%;
+  color: #c1deef;
+  font: bold clamp(0.6rem, 1.5vw, 1.2rem) / 1 Arial, sans-serif;
+}
+
+.building.xMansion {
+  flex: 0 0 clamp(6.5rem, 18vw, 13.5rem);
+  border-top: 3px solid #8d9aa9;
+  background:
+    linear-gradient(0deg, #928e89 0 5%, transparent 5% 54%, #9d9085 54% 57%, transparent 57%),
+    linear-gradient(100deg, #493645, #775351 62%, #9a6d5e);
+}
+
+.building.xMansion::before {
+  position: absolute;
+  bottom: 100%;
+  left: 50%;
+  translate: -50%;
+  width: 20%;
+  height: 37%;
+  border-radius: 50% 50% 0 0 / 42% 42% 0 0;
+  background: linear-gradient(110deg, #777589, #b7a39c 72%, #cba995);
+  content: "";
+}
+
+.building.xMansion::after {
+  inset: 13% 5% 12%;
+  z-index: 0;
+  background:
+    linear-gradient(0deg, transparent 47%, #aa917a 47% 53%, transparent 53%)
+      0 0 / 100% 50% repeat-y,
+    repeating-linear-gradient(90deg, transparent 0 7%, #4c4545 7% 10%, #817469 10% 11%, #4c4545 11% 14%, transparent 14% 20%)
+      0 3% / 100% 24% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 7%, #393d47 7% 10%, #817469 10% 11%, #49444a 11% 14%, transparent 14% 20%)
+      0 82% / 100% 24% no-repeat;
+  opacity: 0.9;
+  animation: none;
+}
+
+.mansionWing {
+  position: absolute;
+  inset: 12% auto 5%;
+  width: 22%;
+  border-inline: 2px solid #c5b8a7;
+  background: linear-gradient(0deg, transparent 0 47%, #c5b8a7 47% 51%, transparent 51%);
+}
+
+.mansionWingLeft {
+  left: 4%;
+}
+
+.mansionWingRight {
+  right: 4%;
+}
+
+.mansionWing::before {
+  position: absolute;
+  inset: auto -12% 100%;
+  height: 23%;
+  background: linear-gradient(#405572 76%, #d7d1c7 76%);
+  clip-path: polygon(0 100%, 50% 0, 100% 100%);
+  content: "";
+}
+
+.mansionPortico {
+  position: absolute;
+  z-index: 1;
+  inset: 12% 32% 5%;
+  border-inline: 4px solid #d7d1c7;
+  background:
+    linear-gradient(#3c4e60, #3c4e60) 50% 13% / 47% 29% no-repeat,
+    linear-gradient(#573b32, #573b32) 50% 100% / 42% 46% no-repeat,
+    linear-gradient(0deg, transparent 0 47%, #d7d1c7 47% 52%, transparent 52%),
+    #a57758;
+}
+
+.mansionPortico::before {
+  position: absolute;
+  inset: auto -12% 100%;
+  height: 30%;
+  background: #d7d1c7;
+  clip-path: polygon(0 100%, 50% 0, 100% 100%, 0 100%, 16% 83%, 84% 83%, 50% 23%, 16% 83%);
+  content: "";
+}
+
+.mansionPortico::after {
+  position: absolute;
+  inset: auto -10% -4%;
+  height: 12%;
+  background: repeating-linear-gradient(#d7d1c7 0 2px, #898989 2px 3px);
+  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
+  content: "";
+}
+
+.building.sanctum {
+  flex: 0 0 clamp(3rem, 8vw, 6rem);
+  border-top: 3px solid #aca79a;
+  background:
+    linear-gradient(0deg, transparent 31%, #aaa396 31% 35%, transparent 35%),
+    repeating-linear-gradient(0deg, transparent 0 14px, #b8a99585 14px 15px),
+    linear-gradient(100deg, #534a50, #74615c 67%, #927265);
+}
+
+.building.sanctum::after {
+  inset: 8% 11% 4%;
+  background:
+    linear-gradient(#b4a89a, #b4a89a) 0 13% / 100% 1px no-repeat,
+    linear-gradient(#b4a89a, #b4a89a) 0 48% / 100% 1px no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 4%, #49474b 4% 11%, #9a8b78 11% 13%, #544b48 13% 20%, transparent 20% 33.33%)
+      0 0 / 100% 21% no-repeat,
+    repeating-linear-gradient(90deg, transparent 0 4%, #5b504a 4% 11%, #9a8b78 11% 13%, #3f4147 13% 20%, transparent 20% 33.33%)
+      0 43% / 100% 21% no-repeat,
+    linear-gradient(#6d5344, #403633) 50% 100% / 20% 24% no-repeat;
+  opacity: 1;
+  animation: sanctumMagic var(--cameo-loop) steps(1, end) infinite;
+}
+
+.sanctumRoof {
+  position: absolute;
+  inset: auto -3% 100%;
+  height: 43%;
+  background: linear-gradient(110deg, #344749, #526456 65%, #74806a);
+  clip-path: polygon(0 100%, 12% 30%, 18% 30%, 18% 5%, 29% 5%, 29% 30%, 71% 30%, 71% 5%, 82% 5%, 82% 30%, 88% 30%, 100% 100%);
+}
+
+.sanctumWindow {
+  position: absolute;
+  bottom: 8%;
+  left: 50%;
+  translate: -50%;
+  width: min(30%, 1.35rem);
+  aspect-ratio: 1;
+  border: 2px solid #ac9674;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at 86% 2%, transparent 0 64%, #665039 66% 71%, transparent 73%),
+    radial-gradient(ellipse at 8% 9%, transparent 0 57%, #665039 59% 64%, transparent 66%),
+    radial-gradient(ellipse at 100% 110%, transparent 0 65%, #665039 67% 72%, transparent 74%),
+    radial-gradient(ellipse at 0 115%, transparent 0 61%, #665039 63% 68%, transparent 70%),
+    radial-gradient(circle at 42% 35%, #ffe7a4, #e4a95b);
+}
+
+.sanctumPortal {
+  position: absolute;
+  z-index: 2;
+  bottom: 5%;
+  left: 5%;
+  width: clamp(0.95rem, 2.7vw, 1.8rem);
+  height: clamp(1.4rem, 4vw, 2.7rem);
+}
+
+.portalRing,
+.portalSparks {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+}
+
+.portalRing {
+  border: 2px solid #ffd28b;
+  background: radial-gradient(ellipse, #110d11 35%, #251713 75%, #59301f);
+  box-shadow: inset 0 0 5px #ff7b26, 0 0 5px #ff9e43, 0 0 12px #ff572f;
+  animation: sanctumPortalOpen var(--cameo-loop) ease-in-out infinite;
+}
+
+.portalSparks {
+  inset: -30%;
+  background:
+    radial-gradient(circle at 23% 22%, #ffe6a2 0 2%, transparent 5%),
+    radial-gradient(circle at 76% 18%, #ff9c50 0 3%, transparent 6%),
+    radial-gradient(circle at 90% 56%, #ff7936 0 3%, transparent 6%),
+    radial-gradient(circle at 27% 82%, #ffd891 0 3%, transparent 6%),
+    radial-gradient(circle at 65% 88%, #ff8b43 0 2%, transparent 5%);
+  filter: drop-shadow(0 0 3px #ff722c);
+  animation: sanctumPortalSparks var(--cameo-loop) ease-out infinite;
+}
+
+.portalCreature {
+  position: absolute;
+  left: 35%;
+  top: 14%;
+  width: 180%;
+  height: 91%;
+  transform-origin: left center;
+  background:
+    radial-gradient(circle at 66% 31%, #171110 0 4%, transparent 5%),
+    radial-gradient(ellipse 19% 18% at 66% 31%, #e98737 0 61%, #f2c180 63% 77%, #50412c 80% 97%, transparent 100%),
+    repeating-linear-gradient(128deg, transparent 0 4px, #a6966140 4px 5px),
+    linear-gradient(145deg, #70634c, #444d38 48%, #4b2924 85%);
+  clip-path: polygon(
+    39% 23%, 44% 9%, 49% 15%, 55% 3%, 59% 10%, 71% 0%,
+    72% 8%, 82% 4%, 80% 11%, 92% 14%, 88% 22%, 91% 36%,
+    83% 47%, 96% 48%, 100% 61%, 91% 72%, 88% 65%, 93% 58%,
+    78% 60%, 83% 79%, 75% 96%, 65% 90%, 73% 79%, 63% 64%,
+    59% 84%, 44% 100%, 35% 93%, 48% 78%, 47% 63%,
+    31% 82%, 12% 84%, 4% 73%, 14% 71%, 18% 76%, 35% 58%,
+    23% 49%, 8% 55%, 0 47%, 21% 37%, 39% 42%
+  );
+  animation: sanctumCreature var(--cameo-loop) ease-in-out infinite;
+}
+
+@keyframes sanctumPortalOpen {
+  0%, 20%, 23.1417%, 28.9917%, 30.8333%, 100% { opacity: 0; transform: scale(0.15); }
+  23.9%, 28.0167% { opacity: 1; transform: scale(1); }
+}
+
+@keyframes sanctumCreature {
+  0%, 20%, 23.9% { opacity: 0; transform: scale(0.05) translateX(-20%); }
+  25.0917% { opacity: 1; transform: scale(0.8) translateX(30%) rotate(-9deg); }
+  26.3917% { opacity: 1; transform: scale(1) translateX(48%) rotate(6deg); }
+  27.15% { opacity: 1; transform: scale(0.72) translateX(15%) rotate(-16deg); }
+  28.125%, 30.8333%, 100% { opacity: 0; transform: scale(0.05) translateX(-20%) rotate(-35deg); }
+}
+
+@keyframes sanctumPortalSparks {
+  0%, 20%, 23.4667%, 24.9833%, 27.8%, 29.425%, 30.8333%, 100% { opacity: 0; transform: scale(0.7); }
+  23.9%, 28.2333% { opacity: 1; transform: scale(1.3); }
+  24.55%, 28.8833% { opacity: 0.25; transform: scale(1.7); }
+}
+
+.building.oscorp {
+  flex: 0 0 clamp(3rem, 8vw, 6.5rem);
+  border: 0;
+  background:
+    repeating-linear-gradient(0deg, transparent 0 7px, #737c7b4d 7px 8px),
+    linear-gradient(100deg, #353646, #4a4b57 73%, #776473);
+  clip-path: polygon(
+    0 100%, 0 29%, 13% 29%, 13% 20%, 32% 20%, 32% 29%, 47% 25%,
+    62% 17%, 62% 12%, 71% 12%, 71% 1%, 74% 1%, 74% 11%,
+    92% 7%, 94% 4%, 98% 4%, 100% 100%
+  );
+}
+
+.building.oscorp::after {
+  inset: 35% 35% 7% 10%;
+  background:
+    repeating-linear-gradient(60deg, transparent 0 8px, #83bc72 8px 9px),
+    repeating-linear-gradient(-60deg, transparent 0 8px, #83bc72 8px 9px),
+    #263e3a;
+  border: 1px solid #77a873;
+  opacity: 0.8;
+  box-shadow: 0 0 0.6rem #68bc7050;
+}
+
+.oscorpSign {
+  position: absolute;
+  z-index: 1;
+  top: 32%;
+  left: 67%;
+  padding: 0.2rem 0.1rem;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  color: #c7f1bb;
+  background: #30463e;
+  box-shadow: 0 0 5px #6bd17385;
+  font: bold clamp(0.45rem, 0.95vw, 0.8rem) / 1 monospace;
+  text-transform: uppercase;
+}
+
+.mansionEncounter {
+  position: absolute;
+  z-index: 3;
+  inset: 0;
+  --sentinel-spacing: clamp(1.35rem, 5vw, 3.8rem);
+  --power-core: #fff3fa;
+  --power-color: #ff76d4;
+  --power-haze: #fc4db58c;
+  animation: mansionRotation var(--cameo-loop) linear infinite;
+}
+
+@keyframes mansionRotation {
+  from { --encounter-cycle: start; }
+  to { --encounter-cycle: end; }
+}
+
+.sentinel,
+.gambit,
+.chargedCard,
+.cardBurst {
+  position: absolute;
+  bottom: 2%;
+  left: 50%;
+  translate: -50% 0;
+}
+
+.sentinel {
+  width: clamp(1.3rem, 3.7vw, 2.35rem);
+  height: clamp(2.1rem, 6.1vw, 3.85rem);
+  background:
+    radial-gradient(circle at 50% 32%, #ffc98b 0 6%, transparent 8%),
+    linear-gradient(#795b9a 0 22%, #56648f 22% 49%, #795b9a 49% 72%, #465477 72%);
+  clip-path: polygon(33% 3%, 62% 0, 73% 9%, 73% 20%, 91% 23%, 100% 37%, 95% 62%, 79% 63%, 76% 43%, 72% 60%, 76% 78%, 80% 100%, 56% 100%, 50% 72%, 43% 100%, 19% 100%, 25% 78%, 29% 60%, 24% 43%, 20% 63%, 5% 62%, 0 37%, 9% 23%, 28% 20%, 28% 9%);
+  animation: sentinelDescent var(--cameo-loop) ease-in-out infinite;
+}
+
+.sentinel:nth-child(1),
+.chargedCard:nth-child(4),
+.cardBurst:nth-child(6) { --target: calc(-1 * var(--sentinel-spacing)); }
+
+.sentinel:nth-child(2),
+.chargedCard:nth-child(5),
+.cardBurst:nth-child(7) { --target: var(--sentinel-spacing); }
+
+.gambit {
+  width: 0.65rem;
+  height: 1rem;
+  background: linear-gradient(110deg, #ad825c 0 44%, #a74e81 44% 66%, #342943 66%);
+  clip-path: polygon(38% 0, 59% 0, 68% 13%, 60% 23%, 77% 30%, 100% 23%, 100% 40%, 76% 46%, 63% 42%, 76% 95%, 58% 87%, 49% 68%, 42% 100%, 27% 100%, 34% 65%, 0 92%, 16% 38%, 31% 25%, 38% 20%);
+  animation: gambitEntrance var(--cameo-loop) linear infinite;
+}
+
+.chargedCard {
+  bottom: 15%;
+  width: 0.2rem;
+  height: 0.3rem;
+  background: var(--power-core);
+  box-shadow: 0 0 5px 2px var(--power-color);
+  animation: gambitCard var(--cameo-loop) linear infinite;
+}
+
+.cardBurst {
+  bottom: 17%;
+  width: 1.25rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, var(--power-core), var(--power-color) 28%, var(--power-haze) 49%, transparent 72%);
+  animation: gambitBurst var(--cameo-loop) ease-out infinite;
+}
+
+.mansionEncounter[data-hero="cyclops"] {
+  --power-core: #ffe1d8;
+  --power-color: #ff413b;
+  --power-haze: #ff38278c;
+}
+
+.mansionEncounter[data-hero="cyclops"] .gambit {
+  width: 0.74rem;
+  height: 1.12rem;
+  background: linear-gradient(#253d67 0 9%, #e4b858 9% 12%, #ff5246 12% 18%, #966b52 18% 23%, #2e5381 23% 52%, #d1a651 52% 62%, #314c7c 62%);
+}
+
+.mansionEncounter[data-hero="cyclops"] .chargedCard {
+  bottom: 18%;
+  width: var(--sentinel-spacing);
+  height: 2px;
+  transform-origin: left;
+  translate: 0 0;
+  animation-name: opticBeam;
+}
+
+.mansionEncounter[data-hero="cyclops"] .chargedCard:nth-child(4) {
+  visibility: hidden;
+}
+
+.mansionEncounter[data-hero="storm"] {
+  --power-core: #fff;
+  --power-color: #a6ddff;
+  --power-haze: #639cff9c;
+}
+
+.mansionEncounter[data-hero="storm"] .gambit {
+  background: linear-gradient(#f5f2ed 0 8%, #704631 8% 23%, #f7f5ef 23% 58%, #d9e3ef 58%);
+  clip-path: polygon(38% 0, 64% 0, 73% 13%, 61% 23%, 82% 28%, 100% 17%, 97% 42%, 83% 51%, 100% 95%, 66% 87%, 55% 69%, 43% 100%, 27% 100%, 33% 65%, 0 93%, 15% 40%, 30% 25%);
+}
+
+.mansionEncounter[data-hero="storm"] .chargedCard {
+  width: 0.65rem;
+  height: 3rem;
+  clip-path: polygon(55% 0, 89% 0, 58% 43%, 96% 43%, 17% 100%, 43% 56%, 10% 56%);
+  animation-name: skylineLightning;
+}
+
+.mansionEncounter[data-hero="professor-x"] {
+  --power-core: #f4f5ff;
+  --power-color: #b3abff;
+  --power-haze: #766bdc80;
+}
+
+.mansionEncounter[data-hero="professor-x"] .gambit {
+  background: linear-gradient(#d4a485 0 24%, #536054 24% 58%, #d5a547 58%);
+  clip-path: polygon(35% 0, 61% 0, 67% 20%, 58% 29%, 73% 38%, 77% 54%, 94% 64%, 100% 88%, 85% 100%, 20% 100%, 0 87%, 8% 62%, 23% 54%, 26% 36%, 38% 28%);
+}
+
+.mansionEncounter[data-hero="professor-x"] .chargedCard,
+.mansionEncounter[data-hero="jean-grey"] .chargedCard {
+  width: 1rem;
+  height: 1rem;
+  border: 1px solid var(--power-color);
+  border-radius: 50%;
+  background: transparent;
+  animation-name: psychicPulse;
+}
+
+.mansionEncounter[data-hero="jubilee"] {
+  --power-core: #fff9ab;
+  --power-color: #ff76c3;
+  --power-haze: #ac68fc8c;
+}
+
+.mansionEncounter[data-hero="jubilee"] .gambit {
+  background: linear-gradient(#453245 0 20%, #f2c65d 20% 56%, #66365d 56%);
+}
+
+.mansionEncounter[data-hero="jubilee"] .cardBurst {
+  background:
+    radial-gradient(circle at 28% 29%, #fbeb8a 0 8%, transparent 23%),
+    radial-gradient(circle at 73% 39%, #ff7dcc 0 8%, transparent 25%),
+    radial-gradient(circle at 53% 69%, #9db8ff 0 8%, transparent 25%);
+}
+
+.mansionEncounter[data-hero="jean-grey"] {
+  --power-core: #fff3bd;
+  --power-color: #ffae53;
+  --power-haze: #ff773b8c;
+}
+
+.mansionEncounter[data-hero="jean-grey"] .gambit {
+  background: linear-gradient(#b74c3e 0 22%, #4f8565 22% 58%, #d0a752 58%);
+}
+
+.mansionEncounter[data-hero="jean-grey"] .sentinel {
+  animation-name: telekineticLift;
+}
+
+.mansionEncounter[data-hero="nightcrawler"] {
+  --power-core: #ddd2fd;
+  --power-color: #7b61c1;
+  --power-haze: #4b316d9c;
+}
+
+.mansionEncounter[data-hero="nightcrawler"] .gambit {
+  background: linear-gradient(#3d4786 0 24%, #a53f50 24% 48%, #34365e 48%);
+  animation-name: nightcrawlerBamf;
+}
+
+.mansionEncounter[data-hero="nightcrawler"] .chargedCard { visibility: hidden; }
+
+.mansionEncounter[data-hero="wolverine"] {
+  --power-core: #fdf2d1;
+  --power-color: #d8ebfa;
+  --power-haze: #aecbdf90;
+}
+
+.mansionEncounter[data-hero="wolverine"] .gambit {
+  background: linear-gradient(#293749 0 14%, #efb945 14% 55%, #32506e 55% 70%, #efb945 70%);
+  animation-name: mansionLunge;
+}
+
+.mansionEncounter[data-hero="wolverine"] .chargedCard {
+  width: 0.8rem;
+  height: 0.65rem;
+  background: repeating-linear-gradient(135deg, transparent 0 2px, #e6f2ff 2px 3px, transparent 3px 4px);
+  box-shadow: none;
+  animation-name: skylineLightning;
+}
+
+.mansionEncounter[data-hero="iceman"] {
+  --power-core: #f0ffff;
+  --power-color: #87e4ff;
+  --power-haze: #479fd88c;
+}
+
+.mansionEncounter[data-hero="iceman"] .gambit {
+  background: linear-gradient(110deg, #eeffff, #8ddbf3 48%, #497ba0);
+}
+
+.mansionEncounter[data-hero="iceman"] .sentinel {
+  animation-name: sentinelFreeze;
+}
+
+.mansionEncounter[data-hero="rogue"] {
+  --power-core: #fff5c1;
+  --power-color: #a5d56d;
+  --power-haze: #69aa738c;
+}
+
+.mansionEncounter[data-hero="rogue"] .gambit {
+  background: linear-gradient(#f4e7dc 0 9%, #7b4a34 9% 23%, #48865b 23% 48%, #f2c754 48% 64%, #48865b 64%);
+  animation-name: mansionLunge;
+}
+
+.mansionEncounter[data-hero="rogue"] .chargedCard,
+.mansionEncounter[data-hero="magneto"] .chargedCard { visibility: hidden; }
+
+.mansionEncounter[data-hero="magneto"] {
+  --power-core: #f8edff;
+  --power-color: #c389ed;
+  --power-haze: #9e4dcc8c;
+}
+
+.mansionEncounter[data-hero="magneto"] .gambit {
+  background: linear-gradient(105deg, #733b83 0 38%, #a84463 39% 77%, #5b3a79 78%);
+}
+
+.mansionEncounter[data-hero="magneto"] .sentinel {
+  animation-name: magneticCrush;
+}
+
+@keyframes opticBeam {
+  0%, 55.8333%, 66.5667% { opacity: 0; transform: rotate(180deg) scaleX(0); }
+  66.8% { opacity: 1; transform: rotate(180deg) scaleX(1); }
+  67.5% { opacity: 1; transform: rotate(360deg) scaleX(1); }
+  67.7333%, 79.1667%, 100% { opacity: 0; transform: rotate(360deg) scaleX(0); }
+}
+
+@keyframes skylineLightning {
+  0%, 55.8333%, 66.8%, 67.2667%, 67.7333%, 79.1667%, 100% { opacity: 0; transform: translateX(var(--target)); }
+  67.0333%, 67.5% { opacity: 1; transform: translateX(var(--target)); }
+}
+
+@keyframes psychicPulse {
+  0%, 55.8333%, 66.5667% { opacity: 0; transform: scale(0.3); }
+  66.8% { opacity: 1; transform: scale(0.4); }
+  67.5% { opacity: 0.85; transform: translateX(var(--target)) scale(1.6); }
+  68.2%, 79.1667%, 100% { opacity: 0; transform: translateX(var(--target)) scale(2); }
+}
+
+@keyframes telekineticLift {
+  0%, 55.8333%, 62.1333% { opacity: 0; transform: translate(var(--target), -9rem); }
+  62.6% { opacity: 1; }
+  65.1667%, 66.5667% { opacity: 1; transform: translate(var(--target), 0); }
+  67.5% { opacity: 1; transform: translate(var(--target), -0.75rem) rotate(12deg); }
+  67.7333%, 79.1667%, 100% { opacity: 0; transform: translate(var(--target), -0.75rem) rotate(12deg); }
+}
+
+@keyframes sentinelFreeze {
+  0%, 55.8333%, 62.1333% { opacity: 0; transform: translate(var(--target), -9rem); }
+  62.6% { opacity: 1; }
+  65.1667%, 66.5667% { opacity: 1; transform: translateX(var(--target)); filter: none; }
+  67.5% { opacity: 1; transform: translateX(var(--target)); filter: brightness(1.8) drop-shadow(0 0 4px #8deaff); }
+  68.2%, 79.1667%, 100% { opacity: 0; transform: translateX(var(--target)); }
+}
+
+@keyframes magneticCrush {
+  0%, 55.8333%, 62.1333% { opacity: 0; transform: translate(var(--target), -9rem); }
+  62.6% { opacity: 1; }
+  65.1667%, 66.5667% { opacity: 1; transform: translateX(var(--target)); }
+  67.5% { opacity: 1; transform: translate(var(--target), -0.8rem) rotate(30deg) scale(0.35); }
+  67.9667%, 79.1667%, 100% { opacity: 0; transform: translate(var(--target), -0.8rem) scale(0.2); }
+}
+
+@keyframes mansionLunge {
+  0%, 55.8333%, 64.9333% { opacity: 0; transform: scale(0.75); }
+  65.8667%, 66.5667% { opacity: 1; transform: none; }
+  67.0333% { opacity: 1; transform: translateX(calc(-1 * var(--sentinel-spacing))) rotate(-22deg); }
+  67.5% { opacity: 1; transform: translateX(var(--sentinel-spacing)) rotate(22deg); }
+  68.6667%, 69.1333% { opacity: 1; transform: none; }
+  70.0667%, 79.1667%, 100% { opacity: 0; transform: scale(0.75); }
+}
+
+@keyframes nightcrawlerBamf {
+  0%, 55.8333%, 64.9333% { opacity: 0; transform: scale(0.75); }
+  65.8667%, 66.5667% { opacity: 1; transform: none; }
+  66.8% { opacity: 0; transform: none; }
+  67.0333% { opacity: 1; transform: translateX(calc(-1 * var(--sentinel-spacing))); }
+  67.2667% { opacity: 0; }
+  67.5% { opacity: 1; transform: translateX(var(--sentinel-spacing)); }
+  67.7333% { opacity: 0; }
+  68.6667%, 69.1333% { opacity: 1; transform: none; }
+  70.0667%, 79.1667%, 100% { opacity: 0; transform: scale(0.75); }
+}
+
+@keyframes sentinelDescent {
+  0%, 55.8333%, 62.1333% { opacity: 0; transform: translate(var(--target), -9rem); }
+  62.6% { opacity: 1; }
+  65.1667%, 67.5% { opacity: 1; transform: translate(var(--target), 0); }
+  67.7333%, 79.1667%, 100% { opacity: 0; transform: translate(var(--target), 0); }
+}
+
+@keyframes gambitEntrance {
+  0%, 55.8333%, 64.9333% { opacity: 0; transform: scale(0.75); }
+  65.8667%, 68.9% { opacity: 1; transform: scale(1); }
+  70.0667%, 79.1667%, 100% { opacity: 0; transform: scale(0.75); }
+}
+
+@keyframes gambitCard {
+  0%, 55.8333%, 66.5667% { opacity: 0; transform: translateX(0) rotate(0); }
+  66.8% { opacity: 1; transform: translateX(0) rotate(0); }
+  67.5% { opacity: 1; transform: translateX(var(--target)) rotate(240deg); }
+  67.7333%, 79.1667%, 100% { opacity: 0; transform: translateX(var(--target)) rotate(240deg); }
+}
+
+@keyframes gambitBurst {
+  0%, 55.8333%, 67.2667% { opacity: 0; transform: translateX(var(--target)) scale(0.15); }
+  67.6167% { opacity: 1; transform: translateX(var(--target)) scale(0.85); }
+  69.1333%, 79.1667%, 100% { opacity: 0; transform: translateX(var(--target)) scale(2.2); }
+}
+
+.building.dailyBugle {
+  flex: 0 0 clamp(2.3rem, 8vw, 5rem);
+  border-top: 0;
+  clip-path: polygon(0 5%, 49% 0, 58% 0, 100% 6%, 97% 97%, 55% 100%, 3% 97%);
+  background:
+    linear-gradient(90deg, transparent 49%, #9b8577 49% 58%, transparent 58%),
+    repeating-linear-gradient(8deg, transparent 0 17px, #a8988e65 17px 19px)
+      left / 53% 100% no-repeat,
+    repeating-linear-gradient(-8deg, transparent 0 17px, #b2a09265 17px 19px)
+      right / 47% 100% no-repeat,
+    linear-gradient(90deg, #514450 0 53%, #7c605c 53%, #8e6c65 100%);
+}
+
+.building.dailyBugle::after {
+  inset: 16% 8% 0;
+  background: radial-gradient(ellipse 1px 3px at center, #2b222a 90%, transparent)
+    0 0 / 7px 10px;
+  opacity: 0.75;
+  animation: none;
+}
+
+.bugleSign {
+  position: absolute;
+  z-index: 1;
+  top: 16%;
+  left: 54%;
+  translate: -50%;
+  writing-mode: vertical-rl;
+  text-orientation: upright;
+  color: #ff766e;
+  font: bold clamp(0.48rem, 1vw, 0.85rem) / 1 monospace;
+  letter-spacing: 0.06em;
+  text-shadow: 1px 1px #59202a, 0 0 5px #ff574c80;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.ironMan {
+  position: absolute;
+  left: 0;
+  bottom: 48%;
+  width: 1.35rem;
+  height: 2.2rem;
+  animation: ironManFlight var(--cameo-loop) linear infinite;
+}
+
+.ironManArmor {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 35%, #e2fbff 0 5%, #7bcfe8 6% 8%, transparent 10%),
+    linear-gradient(100deg, #140e20, #481f32);
+  clip-path: polygon(
+    37% 4%, 49% 0, 64% 4%, 70% 13%, 66% 21%, 83% 24%,
+    95% 36%, 100% 51%, 90% 55%, 78% 45%, 71% 36%, 66% 58%,
+    73% 74%, 73% 89%, 80% 98%, 63% 100%, 56% 93%, 54% 75%,
+    48% 65%, 42% 77%, 37% 94%, 30% 100%, 16% 97%, 23% 89%,
+    24% 73%, 34% 57%, 30% 37%, 22% 49%, 9% 55%, 2% 49%,
+    8% 34%, 18% 25%, 36% 21%, 32% 13%
+  );
+}
+
+.ironMan::after {
+  position: absolute;
+  top: 95%;
+  left: 27%;
+  width: 46%;
+  height: 55%;
+  background: linear-gradient(#e5faff, #6dc7ff88 38%, transparent);
+  clip-path: polygon(0 0, 32% 0, 22% 85%, 56% 0, 100% 0, 69% 100%);
+  content: "";
+}
+
+.bugleFault {
+  animation: bugleOutage 11s linear infinite;
+}
+
+.sanctumSmoke {
+  position: absolute;
+  bottom: 139%;
+  left: 74%;
+  width: 0.8rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle, #d0c1d7b3, #a49ab46b 50%, transparent 72%);
+  opacity: 0;
+  animation: sanctumSmoke var(--cameo-loop) linear infinite;
+}
+
+.avengersEmblem,
+.baxterEmblem,
+.bugleSign,
+.sanctumWindow {
+  animation: landmarkGlow 7s ease-in-out infinite;
+  box-shadow: 0 0 0.5rem var(--landmark-glow);
+}
+
+.avengersEmblem {
+  --landmark-glow: #73c7ef85;
+}
+
+.baxterEmblem {
+  --landmark-glow: #92c9ec85;
+  animation-delay: -2s;
+}
+
+.bugleSign {
+  --landmark-glow: transparent;
+  animation-delay: -4s;
+}
+
+.sanctumWindow {
+  --landmark-glow: #ffc36b99;
+  --magic-brightness: 2.15;
+  --magic-halo: 7px;
+  animation: sanctumMagic var(--cameo-loop) steps(1, end) infinite;
+}
+
+@keyframes bugleOutage {
+  0%, 67%, 71%, 88%, 100% {
+    color: #ff766e;
+    text-shadow: 1px 1px #59202a, 0 0 5px #ff574c80;
+  }
+  69%, 73%, 86% {
+    color: #9b5753;
+    text-shadow: 1px 1px #59202a;
+  }
+}
+
+@keyframes sanctumMagic {
+  0%, 27.56%, 28.125%, 100% { filter: none; }
+  27.15%, 27.91% {
+    filter: brightness(var(--magic-brightness, 1.5)) sepia(1) saturate(5)
+      hue-rotate(225deg) drop-shadow(0 0 var(--magic-halo, 3px) #ba65ff);
+  }
+}
+
+@keyframes sanctumSmoke {
+  0%, 20%, 28.45% { opacity: 0; transform: translate(0, 0) scale(0.4); }
+  28.9917% { opacity: 0.65; }
+  30.725%, 30.8333%, 100% { opacity: 0; transform: translate(1rem, -2.3rem) scale(2.2); }
+}
+
+@keyframes landmarkGlow {
+  0%, 36%, 44%, 100% { opacity: 1; }
+  40%, 78% { opacity: 0.65; }
+}
+
+@keyframes windows {
+  0%, 45%, 53% { opacity: 0.22; }
+  49%, 100% { opacity: 0.68; }
+}
+
+.bifrost {
+  position: absolute;
+  top: 46%;
+  left: 89%;
+  z-index: 2;
+}
+
+.bifrostBeam {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: clamp(0.8rem, 2vw, 1.5rem);
+  height: 22rem;
+  translate: -50% 0;
+  transform-origin: bottom;
+  background: linear-gradient(90deg, #ea4f68, #ffca71, #a5f4bd, #86ccff, #ba9cfb);
+  mask-image: linear-gradient(transparent, #000 80%);
+  animation: bifrostBeam var(--cameo-loop) linear infinite;
+}
+
+.thor {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 0.75rem;
+  height: 1.1rem;
+  translate: -50% 0;
+  background: linear-gradient(110deg, #ad3e49 0 35%, #34354c 36% 74%, #a6b5c5 75%);
+  clip-path: polygon(39% 4%, 55% 0, 66% 6%, 64% 22%, 76% 25%, 83% 16%, 77% 9%, 94% 5%, 100% 17%, 93% 24%, 86% 38%, 70% 42%, 65% 61%, 76% 99%, 61% 99%, 49% 73%, 40% 100%, 23% 100%, 29% 66%, 3% 91%, 14% 40%, 26% 25%, 41% 22%);
+  animation: thorArrival var(--cameo-loop) linear infinite;
+}
+
+@keyframes bifrostBeam {
+  0%, 40%, 51.8%, 53.6%, 60%, 100% { opacity: 0; }
+  52.2%, 52.8% { opacity: 0.9; }
+  53.2% { opacity: 0.35; }
+}
+
+@keyframes thorArrival {
+  0%, 40%, 52% { opacity: 0; transform: translateY(-12rem); }
+  52.2% { opacity: 1; transform: translateY(-10rem); }
+  52.8%, 54.4% { opacity: 1; transform: translateY(0); }
+  54.8%, 60%, 100% { opacity: 0; transform: translateY(0); }
+}
+
+.spiderSwing {
+  position: absolute;
+  z-index: 2;
+  inset: 0;
+}
+
+.spiderWeb {
+  position: absolute;
+  left: 0;
+  top: 0;
+  height: 1px;
+  background: #e4eaf5b0;
+  transform-origin: left center;
+}
+
+.spiderMan {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 0.75rem;
+  height: 0.9rem;
+  translate: -50% -10%;
+  background: linear-gradient(#b64351 0 43%, #344b75 44% 70%, #a63848 71%);
+  clip-path: polygon(
+    45% 0, 54% 0, 57% 20%, 69% 15%, 79% 20%, 77% 31%, 66% 37%,
+    60% 48%, 74% 49%, 86% 68%, 100% 69%, 98% 80%, 78% 80%,
+    62% 67%, 48% 71%, 40% 90%, 23% 100%, 17% 91%, 29% 80%,
+    31% 62%, 41% 48%, 25% 47%, 8% 57%, 0 50%, 21% 34%, 43% 32%
+  );
+}
+
+.torchShow {
+  position: absolute;
+  left: 70%;
+  bottom: 47%;
+  translate: -72% 0;
+  width: clamp(3rem, 8vw, 6rem);
+  aspect-ratio: 1;
+}
+
+.torchTrail {
+  position: absolute;
+  inset: 0;
+  filter: drop-shadow(0 0 3px #ff692e9c);
+  animation: torchTrailFade var(--cameo-loop) linear infinite;
+}
+
+.torchTrail span {
+  position: absolute;
+  height: clamp(5px, 0.8vw, 9px);
+  background:
+    radial-gradient(ellipse at 21% 63%, #fff5b6 0 4%, transparent 22%),
+    radial-gradient(ellipse at 73% 62%, #fff0a0 0 4%, transparent 19%),
+    linear-gradient(0deg, #bc3927, #ff7d26 42%, #ffb544 70%, #ef5027);
+  clip-path: polygon(
+    0 43%, 7% 52%, 13% 9%, 17% 39%, 23% 26%, 29% 51%, 36% 12%,
+    42% 44%, 52% 31%, 58% 0, 63% 40%, 72% 22%, 77% 45%, 86% 5%,
+    91% 35%, 100% 44%, 100% 73%, 94% 70%, 85% 93%, 76% 76%,
+    65% 96%, 55% 75%, 45% 91%, 33% 72%, 25% 100%, 16% 72%, 0 77%
+  );
+  transform-origin: left center;
+  translate: 0 -45%;
+}
+
+.torchTrail span:nth-child(1) {
+  left: 72%;
+  top: 86%;
+  width: 77%;
+  rotate: -90deg;
+  animation: torchUpright var(--cameo-loop) linear infinite;
+}
+
+.torchTrail span:nth-child(2) {
+  left: 72%;
+  top: 9%;
+  width: 74.3%;
+  rotate: 136.4deg;
+  animation: torchSlant var(--cameo-loop) linear infinite;
+}
+
+.torchTrail span:nth-child(3) {
+  left: 18%;
+  top: 60%;
+  width: 74%;
+  animation: torchCrossbar var(--cameo-loop) linear infinite;
+}
+
+.torch {
+  position: absolute;
+  width: clamp(0.42rem, 0.9vw, 0.7rem);
+  height: clamp(0.7rem, 1.45vw, 1.05rem);
+  translate: -50% -75%;
+  filter: drop-shadow(0 0 2px #ffac35) drop-shadow(0 0 4px #ff5823);
+  animation: torchFlight var(--cameo-loop) linear infinite;
+}
+
+.torch::before,
+.torch::after {
+  position: absolute;
+  content: "";
+}
+
+.torch::before {
+  inset: 0;
+  z-index: 1;
+  background: linear-gradient(#fff7bf, #ffd06a 47%, #f97528);
+  clip-path: polygon(
+    38% 4%, 50% 0, 63% 6%, 67% 16%, 60% 22%, 76% 25%,
+    92% 18%, 100% 25%, 79% 38%, 67% 35%, 62% 55%, 73% 71%,
+    79% 94%, 66% 99%, 57% 77%, 49% 67%, 44% 81%, 36% 100%,
+    24% 95%, 29% 78%, 35% 56%, 32% 35%, 20% 42%, 5% 51%,
+    0 42%, 18% 29%, 39% 23%, 33% 15%
+  );
+}
+
+.torch::after {
+  inset: 22% -15% -45%;
+  background: linear-gradient(#fff2a8, #ff8a24 38%, #ed3f24ad 70%, transparent);
+  clip-path: polygon(
+    39% 0, 68% 0, 82% 33%, 99% 20%, 88% 59%, 75% 88%,
+    68% 68%, 51% 100%, 42% 74%, 25% 94%, 24% 63%, 6% 71%, 21% 29%
+  );
+  transform-origin: center 22%;
+  animation: torchFlame 850ms ease-in-out infinite alternate;
+}
+
+@keyframes torchFlame {
+  from { transform: scale(0.9, 0.92) skewX(-4deg); }
+  to { transform: scale(1.04, 1.1) skewX(4deg); }
+}
+
+.torchSmoke {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 72% 16%, #c7b3aa90 0 2%, transparent 6%),
+    radial-gradient(circle at 49% 39%, #c7b3aa80 0 3%, transparent 7%),
+    radial-gradient(circle at 23% 60%, #c7b3aa80 0 2%, transparent 6%),
+    radial-gradient(circle at 82% 61%, #c7b3aa90 0 3%, transparent 7%),
+    radial-gradient(circle at 72% 81%, #c7b3aa80 0 2%, transparent 6%);
+  animation: torchSmokeDrift var(--cameo-loop) linear infinite;
+}
+
+@keyframes torchFlight {
+  0%, 8.3333%, 12.925% { left: 72%; top: 112%; opacity: 0; rotate: 0deg; }
+  13.5583% { left: 72%; top: 86%; opacity: 1; rotate: 0deg; animation-timing-function: ease-in-out; }
+  14.35% { left: 72%; top: 9%; opacity: 1; rotate: -55deg; animation-timing-function: ease-in-out; }
+  15.1417% { left: 18%; top: 60%; opacity: 1; rotate: 50deg; animation-timing-function: ease-in-out; }
+  15.9333% { left: 92%; top: 60%; opacity: 1; rotate: 85deg; animation-timing-function: ease-in-out; }
+  16.4083% { left: 86%; top: 84%; opacity: 1; rotate: 160deg; }
+  17.5167% { left: 72%; top: 125%; opacity: 1; rotate: 185deg; }
+  17.675%, 24.1667%, 100% { left: 72%; top: 125%; opacity: 0; rotate: 185deg; }
+}
+
+@keyframes torchUpright {
+  0%, 8.3333%, 13.5583% { scale: 0 1; animation-timing-function: ease-in-out; }
+  14.35%, 24.1667%, 100% { scale: 1; }
+}
+
+@keyframes torchSlant {
+  0%, 8.3333%, 14.35% { scale: 0 1; animation-timing-function: ease-in-out; }
+  15.1417%, 24.1667%, 100% { scale: 1; }
+}
+
+@keyframes torchCrossbar {
+  0%, 8.3333%, 15.1417% { scale: 0 1; animation-timing-function: ease-in-out; }
+  15.9333%, 24.1667%, 100% { scale: 1; }
+}
+
+@keyframes torchTrailFade {
+  0%, 8.3333%, 17.5167% { opacity: 1; filter: drop-shadow(0 0 3px #ff692e9c); }
+  18.3083% { opacity: 0.65; filter: grayscale(1) blur(1px); }
+  19.1%, 24.1667%, 100% { opacity: 0; filter: grayscale(1) blur(3px); }
+}
+
+@keyframes torchSmokeDrift {
+  0%, 8.3333%, 18.4667% { opacity: 0; transform: translate(0, 0); }
+  19.1% { opacity: 0.65; }
+  21.1583%, 24.1667%, 100% { opacity: 0; transform: translate(0.8rem, -1.4rem) scale(1.25); }
+}
+
+@keyframes ironManFlight {
+  0% { transform: translate(-4rem, 3rem) rotate(53deg); }
+  1.875% { transform: translate(31vw, -3rem) rotate(58deg); }
+  3.25% { transform: translate(52vw, -5rem) rotate(22deg); }
+  4% { transform: translate(58vw, -4.5rem) rotate(12deg); }
+  5.875%, 12.5%, 100% { transform: translate(calc(100vw + 4rem), -8rem) rotate(62deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .building::after { animation: none; }
+  .avengersEmblem,
+  .baxterEmblem,
+  .bugleSign,
+  .bugleFault,
+  .building.sanctum::after,
+  .sanctumSmoke,
+  .sanctumWindow { animation: none; }
+  .ironMan { display: none; }
+  .bifrost { display: none; }
+  .sanctumPortal { display: none; }
+  .mansionEncounter { display: none; }
+  .spiderSwing { display: none; }
+  .torchShow { display: none; }
+}
