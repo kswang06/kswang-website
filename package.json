@@ -1,0 +1,7 @@
+{
+  "name": "kswang-website-root",
+  "private": true,
+  "scripts": {
+    "dev": "npm --prefix ./kswang-website run dev"
+  }
+}
