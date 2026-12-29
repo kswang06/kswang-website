@@ -5,14 +5,14 @@
   container-type: inline-size;
   height: 100%;
   background:
-    radial-gradient(ellipse at 72% 78%, #803e64, transparent 55%),
-    linear-gradient(#10142d, #282b55 60%, #a65563);
+    radial-gradient(ellipse at 78% 80%, #db9c77, transparent 46%),
+    linear-gradient(180deg, #262a3d 0%, #4a566f 43%, #966b78 72%, #bf836d 100%);
 }
 
 .hero::after {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, #10142d66 0%, transparent 78%, #13152880 100%);
+  background: linear-gradient(180deg, #24283955 0%, transparent 78%, #24243345 100%);
   pointer-events: none;
   content: "";
 }
@@ -163,21 +163,21 @@
 
 .backLayer {
   height: 48%;
-  color: #716284;
+  color: #71667d;
   --sunlit-mix: 33%;
 }
 
 .middleLayer {
   inset-inline: -2% -10%;
   height: 38%;
-  color: #50476c;
+  color: #514b62;
   --sunlit-mix: 28%;
 }
 
 .frontLayer {
   inset-inline: -10% -3%;
   height: 30%;
-  color: #3b3c5c;
+  color: #33384d;
   --sunlit-mix: 23%;
 }
 
@@ -188,7 +188,7 @@
     105deg,
     color-mix(in srgb, currentColor 79%, #263453),
     color-mix(in srgb, currentColor 77%, var(--comic-facade, #826d99)) 58%,
-    color-mix(in srgb, currentColor, var(--comic-highlight, #dfa8a0) var(--sunlit-mix))
+    color-mix(in srgb, currentColor, var(--comic-highlight, #d39b81) var(--sunlit-mix))
   );
   border-top: 2px solid #f9bda25c;
 }
@@ -541,9 +541,15 @@
   visibility: hidden;
 }
 
-.building.sanctum[data-fight-lights]::before,
-.sanctum[data-fight-lights] .sanctumWindow::after {
-  visibility: visible;
+.building.sanctum[data-sanctum-encounter]::before,
+.sanctum[data-sanctum-encounter] .sanctumWindow::after {
+  animation: sanctumFightLights var(--cameo-loop) steps(1, end) infinite;
+  animation-delay: var(--sanctum-scene-delay);
+}
+
+@keyframes sanctumFightLights {
+  0%, 28.45%, 28.9917%, 100% { visibility: hidden; }
+  28.125%, 28.57% { visibility: visible; }
 }
 
 .sanctumRoof {
@@ -1646,7 +1652,7 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .building::after { animation: none; }
+  .building[data-flicker]::after { animation: none; }
   .avengersEmblem,
   .baxterEmblem,
   .bugleSign,
@@ -1661,8 +1667,8 @@
   .jeffChase { display: none; }
   .bifrost { display: none; }
   .sanctumPortal { display: none; }
-  .building.sanctum[data-fight-lights]::before,
-  .sanctum[data-fight-lights] .sanctumWindow::after { visibility: hidden; }
+  .building.sanctum[data-sanctum-encounter]::before,
+  .sanctum[data-sanctum-encounter] .sanctumWindow::after { animation: none; }
   .mansionEncounter { display: none; }
   .spiderSwing { display: none; }
   .torchShow { display: none; }

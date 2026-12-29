@@ -1,13 +1,13 @@
 .lane {
   position: absolute;
-  inset: 20% 0 auto;
+  inset: calc(var(--cover-copy-end, 15rem) + 7rem) 0 auto;
   z-index: 1;
   --pursuit-color: #97efbb;
   --fighter-body: #536b85;
 }
 
 .lane[data-pursuit="sovereign"] {
-  top: 29%;
+  top: calc(var(--cover-copy-end, 15rem) + 8.5rem);
   transform: scaleX(-1);
   --pursuit-color: #ffe18a;
   --fighter-body: #c38c42;
@@ -137,6 +137,8 @@
   93% { visibility: visible; transform: translate(105cqw, 0.8rem) rotate(14deg); }
   93.01%, 100% { visibility: hidden; transform: translate(105cqw, 0.8rem); }
 }
+
+[data-hide-flybys] .lane { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   .lane { display: none; }

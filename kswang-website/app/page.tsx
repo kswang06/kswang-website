@@ -1,147 +1,287 @@
 import { existsSync } from "node:fs";
 import { join } from "node:path";
 import Image from "next/image";
+import torontoBostonMap from "../public/toronto-boston-map.png";
+import codingRoom from "../public/coding-room-comic.jpg";
 import portfolio from "./portfolio.module.css";
 import Skyline from "./skyline";
+import ComicStack from "./comic-stack";
+import CoverMotion from "./cover-motion";
 
 const githubProfile = "https://github.com/kswang06";
 const portfolioRepository = `${githubProfile}/kswang-website`;
 
-const story = [
+// Add one entry per role or school, most recent first.
+const experience: {
+  title: string;
+  dates: string;
+  organization?: string;
+  logo?: string;
+  location?: string;
+  description?: string;
+  highlights?: string[];
+  technologies?: string[];
+}[] = [
   {
-    chapter: "Origin",
-    title: "I kept leaving one box blank.",
-    description: "Whenever a form asked for my personal website, I didn’t have a link to put there. So I decided to make one.",
-  },
-  {
-    chapter: "Next chapter",
-    title: "I’m learning by building.",
-    description: "This started with a heading and a link. Then I got curious about what CSS could do, and a whole skyline grew out of it.",
-  },
-  {
-    chapter: "Off the clock",
-    title: "I’m a Marvel fan.",
-    description: "That’s how the Baxter Building, the Daily Bugle, and a few familiar faces found their way into my corner of the web.",
+    title: "Software Engineer Intern",
+    dates: "May–August 2026",
+    organization: "Marine Thinking",
+    logo: "/marine-thinking.png",
+    location: "Nova Scotia, Canada",
+    technologies: ["Flutter", "AWS"],
+    highlights: [
+      "Developed OpenPortus, a full-stack Flutter and AWS application that supports maritime trip planning, vessel availability, and port scheduling for approximately 130 daily users.",
+      "Made backend write operations safe to retry by using client-generated request IDs to prevent duplicate writes and side effects.",
+      "Replaced hard-coded branding rules with runtime configuration and moved membership and credit logic into shared services, making brand-specific changes easier to maintain.",
+    ],
   },
 ];
 
+// Add a scheduling link (or mailto: address) and your LinkedIn profile URL.
+const contactLinks = {
+  resume: "https://github.com/kswang06/kswang_resume/blob/main/Resume%20Official.pdf",
+  chat: "https://calendly.com/kevinshiwang06/30min",
+  linkedin: "https://www.linkedin.com/in/kswang06/",
+};
+
+const story = [
+  {
+    chapter: "Origin",
+    photo: "origin-headshot.jpg",
+    photoFocus: "52% 37%",
+    photoAlt: "Kevin Wang in a light blue shirt outdoors",
+    title: "A bit about me",
+    description: "Hello! I'm Kevin Wang. \n I am a computer science student at Northeastern, class of '28 and an aspiring software engineer and tinkerer at heart. I love to experiment, pick apart and build things to hopefully create something meaningful! \n I was born in Canada but moved to Massachusetts when I was 3 and have grown up and lived in the Boston area.",
+  },
+  {
+    chapter: "Where I'm At",
+    photo: "where-ive-been.jpg",
+    photoFocus: "center",
+    photoAlt: "Photo from Kevin’s experience",
+    title: "I’m learning by building.",
+    description: "I like to take a hands-on approach to learning and gaining priceless experience to enrich my knowledge. I am driven by my curiosity and motivated by my willingness to get the job done.",
+  },
+  {
+    chapter: "Work Interlude",
+    photo: "off-the-clock-portrait.jpg",
+    photoFocus: "48% 29%",
+    photoAlt: "Kevin Wang standing in front of an arched stone entrance",
+    title: "Off the clock.",
+    description: "I love swimming as I have done so since I was 8; having swum competitively for 8 years though nowadays I swim recreationally. \nI have also loved building LEGOs since I was 8; I love getting a fresh set and just building something so unique and artistic and watch how the tiny little pieces breathe so much life into a final product. I even like taking my own spin on something finding ways to combine the bricks to make something of my own. \nFor similar reasons I love oil painting and have been painting since 7th grade having been a part of an art gallery fundraising Michelle Wu's Boston Mayor candidacy. \nI also love watching movies/shows; I like storytelling and being able to see what people have to say about certain topics and themes. I also obviously love movies and shows within the superhero genre as I have loved them for as long as I can remember.",
+  },
+];
+
+function OriginRoute() {
+  return (
+    <figure className={portfolio.originRoute}>
+      <Image
+        src={torontoBostonMap}
+        alt="Map with pins at Toronto and Boston connected by a dotted line. Massachusetts is outlined around Boston."
+        sizes="(min-width: 768px) 380px, 90vw"
+      />
+    </figure>
+  );
+}
+
+function BuildIllustration() {
+  return (
+    <figure className={portfolio.buildIllustration}>
+      <Image
+        src={codingRoom}
+        alt="A student in a gray hoodie coding at sunset, beside bookshelves and Superman and Spider-Verse posters."
+        fill
+        sizes="(min-width: 80rem) 67rem, 90vw"
+      />
+    </figure>
+  );
+}
+
 export default function Home() {
-  const hasPortrait = existsSync(join(process.cwd(), "public", "portrait.jpg"));
-  const hasResume = existsSync(join(process.cwd(), "public", "resume.pdf"));
 
   return (
-    <main id="top" className="bg-[#131528] font-sans text-[#f8f0ea]">
-      <header className="sticky top-0 z-20 border-b border-white/10 bg-[#10142d]/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-6 py-5 sm:px-10">
+    <div id="top" tabIndex={-1} data-portfolio-root="" className={`${portfolio.portfolioRoot} font-sans`}>
+      <header className={`${portfolio.siteHeader} sticky top-0 z-20 border-b backdrop-blur-sm`}>
+        <a href="#main-content" className={`${portfolio.skipLink} sr-only focus:not-sr-only`}>Skip to content</a>
+        <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-6 py-3 sm:gap-y-4 sm:px-10 sm:py-5">
           <a href="#top" className={portfolio.wordmark}>Kevin Wang</a>
-          <nav aria-label="Main navigation" className={`${portfolio.navigation} flex gap-4 sm:gap-8`}>
-            <a href="#experience" className="hover:text-[#ffbe9f]">Experience</a>
-            <a href="#projects" className="hover:text-[#ffbe9f]">Projects</a>
-            <a href="#contact" className="hover:text-[#ffbe9f]">Contact</a>
+          <nav aria-label="Main navigation" className={`${portfolio.navigation} flex flex-wrap gap-4 sm:gap-8`}>
+            <a href="#experience">Experience</a>
+            <a href="#projects">Projects</a>
+            <a href="#contact">Contact</a>
           </nav>
         </div>
       </header>
-      <div className={portfolio.comicSequence}>
-      <section aria-labelledby="intro-heading" className={`${portfolio.cover} relative isolate flex min-h-[30rem] items-start sm:min-h-[34rem]`}>
-        <div className="relative z-10 mx-auto w-full max-w-6xl px-6 pb-48 pt-12 text-center sm:px-10 sm:pt-18">
-          <div className={portfolio.coverLockup}>
-            <div className={portfolio.coverLabels}>
-              <span>Portfolio</span>
-              <span>Northeastern</span>
-            </div>
-            <h1 id="intro-heading" className={portfolio.coverTitle}>Kevin Wang</h1>
-          </div>
-          <a href="#story" className={portfolio.coverScroll}>
-            Scroll to read more <span aria-hidden="true">↓</span>
-          </a>
-        </div>
-        <Skyline />
-        <div className={portfolio.coverInk} aria-hidden="true" />
-        <span className={portfolio.coverPageNumber} aria-hidden="true">1 / {story.length + 1}</span>
-      </section>
-
-      <div className={`${portfolio.paper} ${portfolio.storyPaper}`}>
-        <div className={portfolio.storyInner}>
-          <section id="story" aria-labelledby="story-heading" className={`${portfolio.chapter} ${portfolio.story}`}>
-            <div className={portfolio.storyStage}>
-              <div className={portfolio.storyIntro}>
-                <h2 id="story-heading" className={portfolio.heading}>About me</h2>
+      <main id="main-content" tabIndex={-1} className={portfolio.mainContent}>
+        <ComicStack className={portfolio.comicBook}>
+          <section aria-labelledby="intro-heading" data-comic-page="" className={`${portfolio.cover} relative isolate`}>
+            <div className={portfolio.comicLeaf}>
+              <div data-comic-sheet="" className={portfolio.coverSheet}>
+                <CoverMotion skyline={<Skyline />}>
+                  <div className={portfolio.coverLockup}>
+                    <div className={portfolio.coverLabels}>
+                      <span>Portfolio</span>
+                      <span>Northeastern</span>
+                    </div>
+                    <h1 id="intro-heading" className={portfolio.coverTitle}>Kevin Wang</h1>
+                  </div>
+                  <a href="#story" className={portfolio.coverScroll}>
+                    Scroll to read more <span aria-hidden="true">↓</span>
+                  </a>
+                </CoverMotion>
+                <div className={portfolio.coverInk} aria-hidden="true" />
+                <span className={portfolio.coverPageNumber} aria-hidden="true">1 / {story.length + 1}</span>
               </div>
-              <ol className={portfolio.storyPanels}>
-                {story.map(({ chapter, title, description }, index) => (
-                  <li key={chapter} className={`${portfolio.panel} ${portfolio.storyPanel}`}>
-                    <p className={portfolio.captionBox}>{chapter}</p>
-                    <h3>{title}</h3>
-                    <p className={portfolio.narration}>{description}</p>
-                    {hasPortrait && chapter === "Off the clock" ? (
-                      <div className={portfolio.storyArt}>
-                        <Image src="/portrait.jpg" alt="Portrait of Kevin Wang" fill sizes="33vw" className="object-cover object-center" />
-                      </div>
-                    ) : (
-                      <div className={portfolio.storyArt} aria-hidden="true"><span /></div>
-                    )}
-                    <span className={portfolio.pageNumber} aria-hidden="true">{index + 2} / {story.length + 1}</span>
+            </div>
+            <span data-comic-turn="" className={portfolio.comicTurn} aria-hidden="true" />
+          </section>
+
+          <div className={`${portfolio.paper} ${portfolio.storyPaper}`}>
+            <div className={portfolio.storyInner}>
+              <section aria-labelledby="story-heading" className={`${portfolio.chapter} ${portfolio.story}`}>
+                <div className={portfolio.storyStage}>
+                  <h2 id="story-heading" className="sr-only">About me</h2>
+                  <ol className={portfolio.storyPanels}>
+                    {story.map(({ chapter, title, description, photo, photoAlt, photoFocus }, index) => {
+                      const hasPhoto = existsSync(join(process.cwd(), "public", photo));
+                      const hasIllustration = index === 1 && !hasPhoto;
+
+                      return (
+                        <li
+                          key={chapter}
+                          id={index === 0 ? "story" : undefined}
+                          aria-labelledby={index === 0 ? "origin-heading" : undefined}
+                          tabIndex={index === 0 ? -1 : undefined}
+                          data-comic-page=""
+                          className={portfolio.comicPage}
+                        >
+                          <div className={portfolio.comicLeaf}>
+                            <div data-comic-sheet="" className={`${portfolio.panel} ${portfolio.storyPanel}`}>
+                              <div className={portfolio.storyScene} data-chapter={index}
+                                data-has-photo={hasPhoto ? "" : undefined}
+                                data-building-illustration={hasIllustration ? "" : undefined}
+                              >
+                                <div className={portfolio.storyGutters}>
+                                  <div className={portfolio.storyMasthead}>
+                                    <p className={portfolio.captionBox}>{chapter}</p>
+                                    <h3 id={index === 0 ? "origin-heading" : undefined}>{title}</h3>
+                                  </div>
+                                  {description.split("\n").map((paragraph) => paragraph.trim()).filter(Boolean).map((paragraph, paragraphIndex) => (
+                                    <p key={paragraphIndex} className={portfolio.narration}>{paragraph}</p>
+                                  ))}
+                                  {chapter === "Origin" && <OriginRoute />}
+                                </div>
+                                {hasIllustration ? (
+                                  <BuildIllustration />
+                                ) : <figure className={portfolio.storyPhoto}>
+                                  {/* Save the photo in public/ and edit its filename and alt text in the story entry above. */}
+                                  {hasPhoto ? (
+                                    <Image src={`/${photo}`} alt={photoAlt} fill sizes="(min-width: 768px) 62vw, 90vw" className="object-cover" style={{ objectPosition: photoFocus }} />
+                                  ) : (
+                                    <span>Photo panel</span>
+                                  )}
+                                </figure>}
+                              </div>
+                              <span className={portfolio.pageNumber} aria-hidden="true">{index + 2} / {story.length + 1}</span>
+                            </div>
+                          </div>
+                          {index < story.length - 1 && <span data-comic-turn="" className={portfolio.comicTurn} aria-hidden="true" />}
+                        </li>
+                      );
+                    })}
+                  </ol>
+                </div>
+              </section>
+            </div>
+          </div>
+        </ComicStack>
+        <div className={portfolio.paper}>
+          <div className="mx-auto max-w-6xl px-6 sm:px-10">
+            <section id="experience" aria-labelledby="experience-heading" className={portfolio.chapter}>
+              <h2 id="experience-heading" className={portfolio.heading}>Experience</h2>
+              <ol className={portfolio.experienceTimeline}>
+                {experience.map(({ title, dates, organization, logo, location, description, highlights, technologies }) => (
+                  <li className={portfolio.experienceEntry} key={`${title}-${dates}`}>
+                    <div className="flex flex-col items-start gap-3">
+                      <p className={portfolio.experienceDate}>{dates}</p>
+                      {logo && <Image src={logo} alt="" width={320} height={320} sizes="(min-width: 640px) 22vw, 160px" className="h-auto w-40 max-w-full rounded-sm object-contain sm:w-full" />}
+                    </div>
+                    <div>
+                        <div>
+                          <h3>{title}</h3>
+                          {(organization || location) && (
+                            <p className="mt-1">
+                              {organization && <span className="font-semibold">{organization}</span>}
+                              {organization && location && " · "}
+                              {location}
+                            </p>
+                          )}
+                        </div>
+                      {description && <p className="mt-1">{description}</p>}
+                      {highlights && (
+                        <ul className="mt-3 list-disc space-y-2 pl-5">
+                          {highlights.map((highlight) => <li key={highlight}>{highlight}</li>)}
+                        </ul>
+                      )}
+                      {technologies && (
+                        <ul aria-label="Technologies" className="mt-4 flex flex-wrap gap-2 text-xs">
+                          {technologies.map((technology) => <li key={technology} className={portfolio.tag}>{technology}</li>)}
+                        </ul>
+                      )}
+                    </div>
                   </li>
                 ))}
               </ol>
-            </div>
-          </section>
-        </div>
-      </div>
-      </div>
-      <div className={portfolio.paper}>
-        <div className="mx-auto max-w-6xl px-6 sm:px-10">
-          <section id="experience" aria-labelledby="experience-heading" className={portfolio.chapter}>
-            <h2 id="experience-heading" className={portfolio.heading}>Experience</h2>
-            <div className="mt-7 grid gap-6 sm:grid-cols-2">
-              <article className={`${portfolio.panel} ${portfolio.projectPanel} p-6 sm:p-8`}>
-                <h3 className="text-xl font-semibold tracking-tight">Education</h3>
-                <p className="mt-3">Northeastern University</p>
-              </article>
-              <article className={`${portfolio.panel} ${portfolio.projectPanel} p-6 sm:p-8`}>
-                <h3 className="text-xl font-semibold tracking-tight">Résumé</h3>
-                {hasResume ? (
-                  <a href="/resume.pdf" className={`${portfolio.link} mt-3 inline-block font-semibold`}>
-                    View résumé (PDF) <span aria-hidden="true">↗</span>
-                  </a>
-                ) : (
-                  <p className="mt-3">Résumé coming soon.</p>
-                )}
-              </article>
-            </div>
-          </section>
+            </section>
 
-          <section id="projects" aria-labelledby="projects-heading" className={portfolio.chapter}>
-            <h2 id="projects-heading" className={portfolio.heading}>Projects</h2>
-            <article className={`${portfolio.panel} ${portfolio.projectPanel} mt-7 p-6 sm:p-9`}>
-              <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">This portfolio</h3>
-              <p className="mt-3 max-w-xl leading-relaxed">
-                An animated Marvel skyline built from CSS shapes, gradients, and keyframes. Spider-Man’s webs use the positions of the rooftops on screen, and the cameos are spaced out so the city gets quiet moments too.
-              </p>
-              <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2 text-xs">
-                {["Next.js", "TypeScript", "Tailwind CSS", "CSS animation"].map((technology) => (
-                  <li key={technology} className={portfolio.tag}>{technology}</li>
+            <section id="projects" aria-labelledby="projects-heading" className={portfolio.chapter}>
+              <h2 id="projects-heading" className={portfolio.heading}>Projects</h2>
+              <article className={`${portfolio.panel} ${portfolio.projectPanel} mt-7 p-6 sm:p-9`}>
+                <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">This portfolio</h3>
+                <p className="mt-3 max-w-xl leading-relaxed">
+                  A comic-book portfolio with scroll-driven page turns, illustrated chapters about me, and an experience timeline inspired by comic panels. The opening cover features an animated Marvel skyline built with CSS shapes and keyframes.
+                </p>
+                <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2 text-xs">
+                  {["Next.js", "TypeScript", "Tailwind CSS", "CSS animation"].map((technology) => (
+                    <li key={technology} className={portfolio.tag}>{technology}</li>
+                  ))}
+                </ul>
+                <a href={portfolioRepository} className={`${portfolio.link} ${portfolio.paperAction} mt-7 font-semibold`}>
+                  View the source <span aria-hidden="true">↗</span>
+                </a>
+              </article>
+              <div className="mt-5">
+                <a href={`${githubProfile}?tab=repositories`} className={`${portfolio.link} ${portfolio.paperAction}`}>
+                  View all projects on GitHub <span aria-hidden="true">↗</span>
+                </a>
+              </div>
+            </section>
+
+            <section id="contact" aria-labelledby="contact-heading" className={portfolio.chapter}>
+              <h2 id="contact-heading" className={portfolio.heading}>Let’s connect.</h2>
+              <ul className={portfolio.contactStrip}>
+                {[
+                  { label: "View résumé", href: contactLinks.resume },
+                  { label: "Schedule a chat", href: contactLinks.chat },
+                  { label: "View LinkedIn", href: contactLinks.linkedin },
+                ].map(({ label, href }) => (
+                  <li key={label}>
+                    <a href={href} className={portfolio.link}>{label} <span aria-hidden="true">↗</span></a>
+                  </li>
                 ))}
               </ul>
-              <a href={portfolioRepository} className={`${portfolio.link} mt-7 inline-block font-semibold`}>
-                View the source <span aria-hidden="true">↗</span>
-              </a>
-            </article>
-          </section>
-
-          <section id="contact" aria-labelledby="contact-heading" className={`${portfolio.chapter} grid gap-5 sm:grid-cols-[1fr_2fr]`}>
-            <h2 id="contact-heading" className={portfolio.heading}>Contact</h2>
-            <div>
-              <p className="leading-relaxed">You can find me and follow what I’m building on GitHub.</p>
-              <a href={githubProfile} className={`${portfolio.link} mt-4 inline-block`}>@kswang06 on GitHub</a>
-            </div>
-          </section>
-          <footer className="flex flex-wrap items-center justify-between gap-4 border-t border-[#302638]/25 py-6 text-sm">
-            <p>Kevin Wang</p>
-            <a href="#top" className={portfolio.link}>Back to top ↑</a>
-          </footer>
+            </section>
+          </div>
         </div>
-      </div>
-    </main>
+      </main>
+      <footer className={portfolio.siteFooter}>
+        <div className="mx-auto max-w-6xl px-6 sm:px-10">
+          <div className={`${portfolio.footerContent} grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-t py-6 text-sm`}>
+            <p>Kevin Wang</p>
+            <p className={portfolio.excelsior}>Excelsior!</p>
+            <a href="#top" className={`${portfolio.link} ${portfolio.paperAction} justify-self-end text-right`}>Back to top <span aria-hidden="true">↑</span></a>
+          </div>
+        </div>
+      </footer>
+    </div>
   );
 }

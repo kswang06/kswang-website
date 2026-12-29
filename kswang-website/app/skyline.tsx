@@ -139,7 +139,7 @@ function Building({ building }: { building: SkylineBuilding }) {
       data-wide={wide ? "" : undefined}
       data-flicker={flicker ? "" : undefined}
       data-hatch={hatch ? "" : undefined}
-      data-sanctum={id === "sanctum" ? "" : undefined}
+      data-sanctum-encounter={id === "sanctum" && skylineCameos.sanctumCreature ? "" : undefined}
       style={hasLot ? undefined : { height: `${height}%` }}
     >
       <BuildingDetails id={id} />
