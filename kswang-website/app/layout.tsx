@@ -13,8 +13,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: "Kevin Wang Website",
-  description: "Portfolio of Kevin Wang",
+  title: "Kevin Wang | Portfolio",
+  description: "Kevin Wang’s personal portfolio, web projects, and animated Marvel-inspired skyline.",
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
