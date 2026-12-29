@@ -1,3 +1,31 @@
+.wordmark,
+.coverTitle,
+.heading {
+  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
+}
+
+.wordmark {
+  color: #fff3e4;
+  font-size: clamp(1.1rem, 2vw, 1.35rem);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.navigation {
+  color: #eee1e4;
+  font-size: clamp(0.64rem, 1.4vw, 0.78rem);
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.075em;
+  text-transform: uppercase;
+}
+
+.navigation a {
+  padding-block: 0.35rem;
+  transition: color 160ms ease;
+}
+
 .comicSequence {
   --comic-nav-height: 4.0625rem;
   --cover-height: calc(100svh - var(--comic-nav-height));
@@ -10,10 +38,9 @@
 .cover::after {
   position: absolute;
   z-index: 1;
-  inset: clamp(0.7rem, 2vw, 1.5rem);
-  border: 1px solid #eac6a961;
-  outline: 1px solid #eac6a92b;
-  outline-offset: 4px;
+  inset: clamp(0.55rem, 1.8vw, 1.35rem);
+  border: 3px solid #221b2c;
+  box-shadow: 0 0 0 1px #e7c8ab, 0 0 0 clamp(0.4rem, 1.1vw, 0.8rem) #f7ecdc;
   pointer-events: none;
   content: "";
 }
@@ -38,19 +65,53 @@
   display: inline-flex;
   gap: 0.55rem;
   margin-top: 1.5rem;
-  color: #f8e3d7;
-  font-size: 0.9rem;
-  text-decoration: underline;
-  text-underline-offset: 0.3em;
+  padding: 0.4rem 0.65rem;
+  border: 2px solid #302638;
+  background: #fff0d7;
+  color: #302638;
+  box-shadow: 3px 3px 0 #302638;
+  font: 700 0.75rem / 1.35 var(--font-geist-mono), monospace;
 }
 
 .coverScroll:hover {
-  color: #ffbe9f;
+  background: #ffdbab;
+}
+
+.coverInk {
+  position: absolute;
+  z-index: 1;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.coverInk::before {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle, #e8899f77 0 1px, transparent 1.45px) 0 0 / 7px 7px,
+    radial-gradient(circle, #779ae76b 0 0.75px, transparent 1.25px) 3px 3px / 7px 7px;
+  mask-image:
+    radial-gradient(ellipse at 2% 41%, #000 0 10%, transparent 37%),
+    radial-gradient(ellipse at 94% 69%, #000 0 13%, transparent 36%);
+  opacity: 0.68;
+  content: "";
+}
+
+.coverInk::after {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 21% 68%, #fff0d9 0 0.45px, transparent 0.8px) 0 0 / 5px 7px,
+    radial-gradient(circle at 76% 31%, #0f1025 0 0.55px, transparent 0.9px) 2px 3px / 7px 5px,
+    radial-gradient(circle at 34% 44%, #e3b9ce 0 0.4px, transparent 0.8px) 1px 2px / 11px 9px;
+  mask-image: radial-gradient(ellipse at 50% 32%, transparent 8%, #000 77%);
+  opacity: 0.14;
+  content: "";
 }
 
 .coverTitle {
   color: #fff3e4;
-  font-family: "Palatino Linotype", "Book Antiqua", Palatino, Georgia, serif;
   font-size: clamp(3.2rem, 10vw, 8rem);
   font-weight: 400;
   line-height: 0.94;
@@ -73,6 +134,8 @@
   --paper: #f7ecdc;
   --accent: #a04241;
   color: var(--ink);
+  font-size: 1.025rem;
+  line-height: 1.6;
   background: var(--paper);
   border-top: 4px double #826957;
   box-shadow: inset 0 8px 12px -10px #302638;
@@ -142,8 +205,7 @@
   padding: 0.2rem 0.6rem;
   border: 2px solid var(--ink);
   background: #ffdbab;
-  font-size: 0.8rem;
-  font-weight: 800;
+  font: 700 0.78rem / 1.3 var(--font-geist-mono), monospace;
   letter-spacing: 0.045em;
   text-transform: uppercase;
   box-shadow: 2px 2px 0 var(--ink);
@@ -166,8 +228,7 @@
   padding: 0.55rem 0.7rem;
   border: 1px solid var(--ink);
   background: #fff8e9;
-  font-size: 0.92rem;
-  line-height: 1.45;
+  font: 500 0.95rem / 1.45 Georgia, serif;
 }
 
 .pageNumber {
@@ -414,9 +475,9 @@
 .heading {
   width: fit-content;
   font-size: clamp(2rem, 5vw, 3.5rem);
-  font-weight: 750;
+  font-weight: 600;
   line-height: 1.05;
-  letter-spacing: -0.055em;
+  letter-spacing: -0.045em;
 }
 
 .panel {

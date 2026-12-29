@@ -33,8 +33,8 @@ export default function Home() {
     <main id="top" className="bg-[#131528] font-sans text-[#f8f0ea]">
       <header className="sticky top-0 z-20 border-b border-white/10 bg-[#10142d]/95 backdrop-blur-sm">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-x-6 gap-y-4 px-6 py-5 sm:px-10">
-          <a href="#top" className="font-semibold tracking-tight">Kevin Wang</a>
-          <nav aria-label="Main navigation" className="flex gap-5 text-sm text-[#e4d8e3] sm:gap-8">
+          <a href="#top" className={portfolio.wordmark}>Kevin Wang</a>
+          <nav aria-label="Main navigation" className={`${portfolio.navigation} flex gap-4 sm:gap-8`}>
             <a href="#experience" className="hover:text-[#ffbe9f]">Experience</a>
             <a href="#projects" className="hover:text-[#ffbe9f]">Projects</a>
             <a href="#contact" className="hover:text-[#ffbe9f]">Contact</a>
@@ -56,6 +56,7 @@ export default function Home() {
           </a>
         </div>
         <Skyline />
+        <div className={portfolio.coverInk} aria-hidden="true" />
         <span className={portfolio.coverPageNumber} aria-hidden="true">1 / {story.length + 1}</span>
       </section>
 

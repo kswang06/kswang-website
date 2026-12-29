@@ -130,7 +130,7 @@ function BuildingLot({ id, height, children }: { id: string; height: number; chi
 }
 
 function Building({ building }: { building: SkylineBuilding }) {
-  const { id, height, facade, wide, flicker } = building;
+  const { id, height, facade, wide, flicker, hatch } = building;
   const hasLot = id === "avengers" || id === "baxter";
   const structure = (
     <div
@@ -138,6 +138,7 @@ function Building({ building }: { building: SkylineBuilding }) {
       data-facade={facade}
       data-wide={wide ? "" : undefined}
       data-flicker={flicker ? "" : undefined}
+      data-hatch={hatch ? "" : undefined}
       data-sanctum={id === "sanctum" ? "" : undefined}
       style={hasLot ? undefined : { height: `${height}%` }}
     >
