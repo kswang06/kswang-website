@@ -88,7 +88,7 @@ function BuildIllustration() {
     <figure className={portfolio.buildIllustration}>
       <Image
         src={codingRoom}
-        alt="A student in a gray hoodie coding at sunset, beside bookshelves and Superman and Spider-Verse posters."
+        alt="A student in a gray hoodie coding at sunset, beside bookshelves."
         fill
         sizes="(min-width: 80rem) 67rem, 90vw"
       />
@@ -235,37 +235,55 @@ export default function Home() {
 
             <section id="projects" aria-labelledby="projects-heading" className={portfolio.chapter}>
               <h2 id="projects-heading" className={portfolio.heading}>Projects</h2>
-              <article className={`${portfolio.panel} ${portfolio.projectPanel} mt-7 p-6 sm:p-9`}>
-                <h3 className="text-2xl font-semibold tracking-tight sm:text-3xl">This portfolio</h3>
-                <p className="mt-3 max-w-xl leading-relaxed">
-                  A comic-book portfolio with scroll-driven page turns, illustrated chapters about me, and an experience timeline inspired by comic panels. The opening cover features an animated Marvel skyline built with CSS shapes and keyframes.
-                </p>
-                <ul aria-label="Technologies" className="mt-5 flex flex-wrap gap-2 text-xs">
-                  {["Next.js", "TypeScript", "Tailwind CSS", "CSS animation"].map((technology) => (
-                    <li key={technology} className={portfolio.tag}>{technology}</li>
-                  ))}
-                </ul>
-                <a href={portfolioRepository} className={`${portfolio.link} ${portfolio.paperAction} mt-7 font-semibold`}>
-                  View the source <span aria-hidden="true">↗</span>
-                </a>
-              </article>
-              <div className="mt-5">
-                <a href={`${githubProfile}?tab=repositories`} className={`${portfolio.link} ${portfolio.paperAction}`}>
+              <div className="mt-7 grid gap-6 md:grid-cols-2">
+                {[
+                  {
+                    title: "This portfolio",
+                    description: "A comic-book portfolio with scroll-driven page turns, illustrated chapters about me, and an experience timeline inspired by comic panels. The opening cover features an animated city skyline built with CSS shapes and keyframes.",
+                    technologies: ["Next.js", "TypeScript", "Tailwind CSS", "CSS animation"],
+                    href: portfolioRepository,
+                    linkLabel: "View portfolio source on GitHub",
+                  },
+                  {
+                    title: "KAZOO",
+                    description: "I collaborated on a full-stack multiplayer gaming platform. I built dynamic ad delivery, integrated Stripe Checkout with our backend for ad-free subscriptions, and implemented Pictionary’s player interactions, turn progression, and scoring.",
+                    technologies: ["React", "TypeScript", "Stripe Checkout"],
+                    href: "https://fa26-fp-group-107.onrender.com/",
+                    linkLabel: "Open the KAZOO live app",
+                  },
+                ].map(({ title, description, technologies, href, linkLabel }) => (
+                  <article key={title} className={`${portfolio.panel} ${portfolio.projectPanel} ${portfolio.projectCard}`}>
+                    <h3 className="pr-14 text-2xl font-semibold tracking-tight sm:text-3xl">{title}</h3>
+                    <a href={href} className={portfolio.projectArrow} aria-label={linkLabel}>
+                      <span aria-hidden="true">↗</span>
+                    </a>
+                    <p className="mt-3 leading-relaxed">{description}</p>
+                    <ul aria-label="Technologies" className="mt-auto flex flex-wrap gap-2 pt-6 text-xs">
+                      {technologies.map((technology) => <li key={technology} className={portfolio.tag}>{technology}</li>)}
+                    </ul>
+                  </article>
+                ))}
+              </div>
+              <div className="mt-7 flex justify-center">
+                <a href={`${githubProfile}?tab=repositories`} className={portfolio.projectPill}>
                   View all projects on GitHub <span aria-hidden="true">↗</span>
                 </a>
               </div>
             </section>
 
-            <section id="contact" aria-labelledby="contact-heading" className={portfolio.chapter}>
+            <section id="contact" aria-labelledby="contact-heading" className={`${portfolio.chapter} ${portfolio.contactChapter}`}>
               <h2 id="contact-heading" className={portfolio.heading}>Let’s connect.</h2>
               <ul className={portfolio.contactStrip}>
                 {[
-                  { label: "View résumé", href: contactLinks.resume },
-                  { label: "Schedule a chat", href: contactLinks.chat },
-                  { label: "View LinkedIn", href: contactLinks.linkedin },
-                ].map(({ label, href }) => (
+                  { category: "Document", label: "View résumé", href: contactLinks.resume },
+                  { category: "Calendar", label: "Schedule a chat", href: contactLinks.chat },
+                  { category: "Network", label: "View LinkedIn", href: contactLinks.linkedin },
+                ].map(({ category, label, href }) => (
                   <li key={label}>
-                    <a href={href} className={portfolio.link}>{label} <span aria-hidden="true">↗</span></a>
+                    <a href={href} className={portfolio.contactCard}>
+                      <small><span aria-hidden="true">→ </span>{category}</small>
+                      <span>{label} <span aria-hidden="true">↗</span></span>
+                    </a>
                   </li>
                 ))}
               </ul>
@@ -280,6 +298,7 @@ export default function Home() {
             <p className={portfolio.excelsior}>Excelsior!</p>
             <a href="#top" className={`${portfolio.link} ${portfolio.paperAction} justify-self-end text-right`}>Back to top <span aria-hidden="true">↑</span></a>
           </div>
+          <p className="pb-5 text-center text-xs">© 2026 kswang. All Rights Reserved.</p>
         </div>
       </footer>
     </div>

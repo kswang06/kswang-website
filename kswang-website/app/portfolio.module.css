@@ -102,17 +102,42 @@
 }
 
 .contactStrip li {
-  display: grid;
-  gap: 0.45rem;
-  padding: 1.25rem;
+  display: flex;
 }
 
 .contactStrip li + li { border-top: 1px solid var(--ink); }
-.contactStrip small { font: 500 0.72rem var(--font-geist-mono), monospace; }
+
+.contactChapter {
+  padding-bottom: clamp(2rem, 4vw, 3.5rem);
+}
+
+.contactCard {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.35rem;
+  min-height: 7.25rem;
+  padding: clamp(1.15rem, 2.5vw, 2rem);
+  color: var(--ink);
+}
+
+.contactCard small {
+  font: 600 0.7rem var(--font-geist-mono), monospace;
+  letter-spacing: 0.13em;
+  text-transform: uppercase;
+}
+
+.contactCard:hover,
+.contactCard:focus-visible {
+  background: #f8e7d5;
+  color: var(--accent);
+}
 
 @media (min-width: 40rem) {
   .experienceEntry { grid-template-columns: minmax(8.5rem, 1fr) minmax(0, 3fr); }
   .contactStrip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .contactCard { min-height: clamp(10rem, 19vw, 13rem); }
   .contactStrip li + li { border-top: 0; border-left: 1px solid var(--ink); }
 }
 
@@ -749,6 +774,53 @@
   mask-image: linear-gradient(25deg, transparent 28%, #000);
   pointer-events: none;
   content: "";
+}
+
+.projectCard {
+  display: flex;
+  flex-direction: column;
+  padding: clamp(1.15rem, 3vw, 2rem);
+}
+
+.projectArrow {
+  position: absolute;
+  z-index: 1;
+  top: 1rem;
+  right: 1rem;
+  display: grid;
+  width: 2.75rem;
+  aspect-ratio: 1;
+  place-items: center;
+  border: 1px solid var(--accent);
+  border-radius: 50%;
+  background: #fff7ea;
+  color: var(--accent);
+  transition: background-color 160ms ease, color 160ms ease;
+}
+
+.projectArrow:hover,
+.projectArrow:focus-visible {
+  background: #f8dc8f;
+  color: var(--ink);
+}
+
+.projectPill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.55rem 1rem;
+  border: 1px solid var(--accent);
+  border-radius: 999px;
+  color: var(--accent);
+  text-align: center;
+  font-size: 0.85rem;
+  font-weight: 650;
+}
+
+.projectPill:hover,
+.projectPill:focus-visible {
+  background: #f8dc8f;
+  color: var(--ink);
 }
 
 .tag {

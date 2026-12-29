@@ -96,1060 +96,138 @@
   mask-image: linear-gradient(#000 40%, transparent);
 }
 
-.watcher {
-  position: absolute;
-  top: 4%;
-  right: 7%;
-  width: clamp(4.75rem, 16cqw, 13rem);
-  aspect-ratio: 0.92;
-  mask-image: linear-gradient(#000 38%, #0009 62%, transparent 88%);
-}
-
-.watcherOutline {
+.stars::before,
+.stars::after {
   position: absolute;
   inset: 0;
-  opacity: 0;
-  filter: drop-shadow(1px 0 #568dff) drop-shadow(-1px 0 #568dff)
-    drop-shadow(0 -1px #568dff) drop-shadow(0 0 0.5rem #4788ff8c);
-  animation: watcherOutlineReveal var(--cameo-loop) linear infinite;
-}
-
-.watcherOutline::before {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(150deg, #10162e 25%, #202b54 70%, #231c4800);
-  clip-path: polygon(
-    4% 100%, 13% 78%, 23% 70%, 17% 63%, 30% 54%, 32% 49%,
-    23% 34%, 27% 35%, 25% 23%, 27% 13%, 34% 5%, 44% 0,
-    55% 0, 65% 4%, 72% 10%, 77% 18%, 81% 6%, 85% 24%,
-    95% 20%, 92% 47%, 84% 56%, 96% 67%, 100% 78%, 90% 78%, 100% 100%
-  );
   content: "";
 }
 
-.watcherEyes {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
+.stars::before {
   background:
-    radial-gradient(ellipse 6% 1.8% at 43% 33%, #efffff 0 48%, #75e9ff 71%, transparent 100%),
-    radial-gradient(ellipse 6% 1.8% at 61% 34%, #efffff 0 48%, #75e9ff 71%, transparent 100%);
-  filter: drop-shadow(0 0 3px #67dfff) drop-shadow(0 0 8px #5289ff);
-  animation: watcherEyesReveal var(--cameo-loop) linear infinite;
+    radial-gradient(circle at 8% 35%, #d1eaff 0 1px, transparent 2.5px),
+    radial-gradient(circle at 20% 23%, #fff0df 0 1.2px, transparent 3px),
+    radial-gradient(circle at 34% 16%, #d1eaff 0 0.8px, transparent 2px),
+    radial-gradient(circle at 62% 40%, #fff0df 0 1px, transparent 2.5px),
+    radial-gradient(circle at 81% 21%, #d1eaff 0 1.4px, transparent 3.5px),
+    radial-gradient(circle at 95% 32%, #fff0df 0 1px, transparent 2.5px);
+  opacity: 0.8;
 }
 
-@keyframes watcherOutlineReveal {
-  0%, 6.4%, 10.2%, 94.5%, 99%, 100% { opacity: 0; }
-  7.2%, 95.2% { opacity: 0.47; }
-  7.5%, 95.5% { opacity: 0.18; }
-  8.1%, 96.1% { opacity: 0.56; }
-  9%, 97.6% { opacity: 0.36; }
+.stars::after {
+  background:
+    radial-gradient(circle at 3% 49%, #fff0df 0 0.8px, transparent 2px),
+    radial-gradient(circle at 15% 16%, #e3dbff 0 1.3px, transparent 3.2px),
+    radial-gradient(circle at 29% 30%, #fff0df 0 1px, transparent 2.5px),
+    radial-gradient(circle at 70% 15%, #e3dbff 0 1.2px, transparent 3px),
+    radial-gradient(circle at 87% 45%, #fff0df 0 0.8px, transparent 2px),
+    radial-gradient(circle at 97% 13%, #e3dbff 0 1px, transparent 2.5px);
+  opacity: 0.55;
 }
 
-@keyframes watcherEyesReveal {
-  0%, 6.8%, 10%, 94.9%, 98.7%, 100% { opacity: 0; }
-  7.2%, 95.2% { opacity: 0.8; }
-  7.5%, 95.5% { opacity: 0.2; }
-  7.8%, 95.8%, 8.8%, 97.4% { opacity: 1; }
+@media (prefers-reduced-motion: no-preference) {
+  .city::before {
+    animation: sunGlow 12s ease-in-out infinite;
+  }
+
+  .stars::before {
+    animation: starTwinkle 7s -2s ease-in-out infinite;
+  }
+
+  .stars::after {
+    animation: starTwinkle 11s -6s ease-in-out infinite;
+  }
+}
+
+@keyframes sunGlow {
+  0%, 100% { box-shadow: 0 0 4rem #ff9a8266; }
+  40% { box-shadow: 0 0 5rem #ffaf8a8c; }
+  60% { box-shadow: 0 0 3.5rem #ff9a8255; }
+}
+
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.42; }
+  30%, 70% { opacity: 0.65; }
+  48% { opacity: 1; }
 }
 
 .layer {
   position: absolute;
-  inset: auto -6% 0;
+  inset: auto -6% calc(var(--street-height) - 1px);
   display: flex;
   align-items: end;
-  gap: 0.6%;
 }
 
 .backLayer {
   height: 48%;
-  color: #71667d;
-  --sunlit-mix: 33%;
+  color: #676071;
 }
 
 .middleLayer {
   inset-inline: -2% -10%;
   height: 38%;
-  color: #514b62;
-  --sunlit-mix: 28%;
+  color: #3e3a50;
 }
 
 .frontLayer {
   inset-inline: -10% -3%;
   height: 30%;
-  color: #33384d;
-  --sunlit-mix: 23%;
+  color: #26283b;
 }
 
 .building {
   position: relative;
   flex: 1;
-  background: linear-gradient(
-    105deg,
-    color-mix(in srgb, currentColor 79%, #263453),
-    color-mix(in srgb, currentColor 77%, var(--comic-facade, #826d99)) 58%,
-    color-mix(in srgb, currentColor, var(--comic-highlight, #d39b81) var(--sunlit-mix))
-  );
-  border-top: 2px solid #f9bda25c;
-}
-
-.building[data-facade="cool"] {
-  --comic-facade: #7d8fc1;
-  --comic-highlight: #cea7bd;
-}
-
-.building[data-facade="warm"] {
-  --comic-facade: #b47791;
-  --comic-highlight: #efa88f;
+  background: currentColor;
 }
 
 .building[data-wide] {
   flex: 1.3;
 }
 
-.building[data-hatch]::before {
+.building::before,
+.building::after {
   position: absolute;
-  inset: 0 auto 0 0;
-  width: 42%;
-  background: repeating-linear-gradient(135deg, #15152f80 0 1px, transparent 1px 5px);
-  mask-image: linear-gradient(90deg, #000, transparent);
+  inset: 0.65rem 12% 0;
+  background: radial-gradient(
+    ellipse 1px 2px at 50% 50%,
+    #ffd19c 85%,
+    transparent
+  ) 0 0 / 0.72rem 0.95rem;
+  opacity: 0.38;
   content: "";
 }
 
 .building::after {
-  position: absolute;
-  inset: 1rem 15% 0.4rem;
-  background: radial-gradient(ellipse 2px 3px at center, #ffd49c 90%, transparent)
-    0 0 / 13px 16px;
-  opacity: 0.52;
-  content: "";
+  background-position: 0.36rem 0.47rem;
+  background-size: 1.44rem 1.9rem;
+  opacity: 0.6;
 }
 
-.building[data-flicker]::after {
-  animation: windows 7s infinite alternate;
+.backLayer .building::before {
+  opacity: 0.26;
 }
 
-.avengersLot {
-  --emblem-size: clamp(1.15rem, 3cqw, 2rem);
-  position: relative;
-  flex: 0 0 clamp(3.5rem, 14cqw, 8.75rem);
-}
-
-.building.avengersTower {
-  height: 100%;
-  border-top: 0;
-  background:
-    linear-gradient(90deg, #79828b, #b4aaa1) 0 50% / 100% 1px no-repeat,
-    linear-gradient(90deg, #62666d, #aaa39c) 0 48.7% / 100% 1px no-repeat,
-    repeating-linear-gradient(0deg, transparent 0 17px, #9aa7b2 17px 18px),
-    linear-gradient(90deg, #28556b 0%, #376477 65%, #566f7e 100%);
-  clip-path: polygon(
-    0 100%, 3% 7%, 21% 7%,
-    23% 19%, 28% 25%, 34% 30%, 41% 33%,
-    51% 34%, 70% 35%, 90% 36%, 94% 37%,
-    90% 42%, 77% 48.7%,
-    100% 48.7%, 100% 50%,
-    71% 50%, 94% 100%
-  );
-}
-
-.building.avengersTower::before {
-  position: absolute;
-  inset: 0;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 7px, #344356 7px 9px),
-    repeating-linear-gradient(0deg, transparent 0 8px, #344356 8px 10px),
-    linear-gradient(90deg, #142131, #24384a);
-  clip-path: polygon(
-    69% 50%, 91% 100%, 30% 100%, 31% 83%, 35% 75%,
-    42% 68%, 50% 61%, 59% 55%
-  );
-  content: "";
-}
-
-.building.avengersTower::after {
-  inset: 0;
-  background: #b0b5ba;
-  clip-path: polygon(
-    69% 50%, 59% 55%, 50% 61%, 42% 68%, 35% 75%, 31% 83%,
-    30% 100%, 28% 100%, 29% 83%, 33% 75%, 40% 68%, 48% 61%,
-    58% 55%, 68% 50%, 70% 50%
-  );
-  opacity: 1;
-  animation: none;
-}
-
-.towerRoofTrim {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(90deg, #a8adb2, #c9bfb7);
-  clip-path: polygon(
-    0 100%, 3% 7%, 21% 7%, 23% 19%, 28% 25%, 34% 30%,
-    41% 33%, 51% 34%, 70% 35%, 90% 36%, 94% 37%,
-    90% 42%, 77% 48.7%, 100% 48.7%, 100% 49.2%, 75% 49.2%,
-    88% 42%, 92% 38%, 70% 36%, 51% 35%, 40% 34%, 33% 31%,
-    27% 26%, 21% 20%, 19% 8%, 5% 8%, 2% 100%
-  );
-}
-
-.towerTopCap {
-  position: absolute;
-  z-index: 2;
-  top: 7%;
-  left: 3%;
-  width: 18%;
-  height: 3px;
-  background: #c8cbd0;
-}
-
-.towerLandingPad {
-  position: absolute;
-  z-index: 1;
-  top: 48.7%;
-  left: 78%;
-  width: 33%;
-  height: 1.3%;
-  border-block: 1px solid #a69c99;
-  background: linear-gradient(#777780, #4c4c58);
-}
-
-.towerEdge {
-  position: absolute;
-  inset: 0;
-  background: linear-gradient(90deg, #91a9bd, #c9b5a9);
-  clip-path: polygon(68% 50%, 71% 50%, 94% 100%, 91% 100%);
-}
-
-.avengersEmblem {
-  position: absolute;
-  top: 38%;
-  left: 17%;
-  width: var(--emblem-size);
-  aspect-ratio: 1;
-  border: 2px solid #bdc6ce;
-  border-radius: 50%;
-  background: #1d293a;
-  filter: drop-shadow(1px 0 #9ba5ae) drop-shadow(-1px 0 #9ba5ae);
-}
-
-.avengersEmblem::after {
-  position: absolute;
-  inset: -19%;
-  background: #73c7ef;
-  clip-path: polygon(
-    0 98%, 51% 4%, 72% 4%, 78% 52%, 87% 52%, 100% 65%,
-    87% 78%, 81% 78%, 84% 89%, 65% 89%, 62% 71%,
-    36% 71%, 21% 98%, 0 98%, 45% 55%, 59% 55%, 55% 34%, 45% 55%
-  );
-  content: "";
-}
-
-.baxterLot {
-  --emblem-size: clamp(0.9rem, 2cqw, 1.6rem);
-  position: relative;
-  flex: 0 0 11cqw;
-}
-
-.building.baxterBuilding {
-  height: 100%;
-  border-top: 0;
-  background: linear-gradient(100deg, #343e5a, #46556e 62%, #8c757c 94%, #a48980);
-  clip-path: polygon(
-    0 100%, 10% 89%, 19% 74%, 25% 54%, 29% 30%, 31% 0,
-    34% 4%, 40% 6%, 50% 7%, 60% 6%, 66% 4%, 69% 0,
-    71% 30%, 75% 54%, 81% 74%, 90% 89%, 100% 100%
-  );
-}
-
-.building.baxterBuilding::before {
-  position: absolute;
-  inset: 5% 32% 23%;
-  border-radius: 0 0 48% 48% / 0 0 26% 26%;
-  background:
-    linear-gradient(0deg, transparent 64%, #1a222f 64% 70%, transparent 70%),
-    repeating-linear-gradient(0deg, transparent 0 7px, #8ebbd438 7px 8px),
-    linear-gradient(90deg, #20415b, #316380);
-  content: "";
-}
-
-.building.baxterBuilding::after {
-  inset: auto 24% 0;
-  height: 16%;
-  border: 2px solid #293d51;
-  border-radius: 50% 50% 0 0 / 100% 100% 0 0;
-  background: #24465f;
-  opacity: 1;
-  animation: none;
-}
-
-.baxterEmblem {
-  position: absolute;
-  top: 12%;
-  inset-inline: 0;
-  margin-inline: auto;
-  display: grid;
-  width: var(--emblem-size);
-  aspect-ratio: 1;
-  place-items: center;
-  border: 1px solid #92b7cd;
-  border-radius: 50%;
-  color: #c1deef;
-  font: bold clamp(0.6rem, 1.5cqw, 1.2rem) / 1 Arial, sans-serif;
-}
-
-.building.xMansion {
-  flex: 0 0 18cqw;
-  border-top: 3px solid #8d9aa9;
-  background:
-    linear-gradient(0deg, #928e89 0 5%, transparent 5% 54%, #9d9085 54% 57%, transparent 57%),
-    linear-gradient(100deg, #493645, #775351 62%, #9a6d5e);
-}
-
-.building.xMansion::before {
-  position: absolute;
-  bottom: 100%;
-  left: 50%;
-  translate: -50%;
-  width: 20%;
-  height: 37%;
-  border-radius: 50% 50% 0 0 / 42% 42% 0 0;
-  background: linear-gradient(110deg, #777589, #b7a39c 72%, #cba995);
-  content: "";
-}
-
-.building.xMansion::after {
-  inset: 13% 5% 12%;
-  z-index: 0;
-  background:
-    linear-gradient(0deg, transparent 47%, #aa917a 47% 53%, transparent 53%)
-      0 0 / 100% 50% repeat-y,
-    repeating-linear-gradient(90deg, transparent 0 7%, #4c4545 7% 10%, #817469 10% 11%, #4c4545 11% 14%, transparent 14% 20%)
-      0 3% / 100% 24% no-repeat,
-    repeating-linear-gradient(90deg, transparent 0 7%, #393d47 7% 10%, #817469 10% 11%, #49444a 11% 14%, transparent 14% 20%)
-      0 82% / 100% 24% no-repeat;
-  opacity: 0.9;
-  animation: none;
-}
-
-.mansionWing {
-  position: absolute;
-  inset: 12% auto 5%;
-  width: 22%;
-  border-inline: 2px solid #c5b8a7;
-  background: linear-gradient(0deg, transparent 0 47%, #c5b8a7 47% 51%, transparent 51%);
-}
-
-.mansionWingLeft {
-  left: 4%;
-}
-
-.mansionWingRight {
-  right: 4%;
-}
-
-.mansionWing::before {
-  position: absolute;
-  inset: auto -12% 100%;
-  height: 23%;
-  background: linear-gradient(#405572 76%, #d7d1c7 76%);
-  clip-path: polygon(0 100%, 50% 0, 100% 100%);
-  content: "";
-}
-
-.mansionPortico {
-  position: absolute;
-  z-index: 1;
-  inset: 12% 32% 5%;
-  border-inline: 4px solid #d7d1c7;
-  background:
-    linear-gradient(#3c4e60, #3c4e60) 50% 13% / 47% 29% no-repeat,
-    linear-gradient(#573b32, #573b32) 50% 100% / 42% 46% no-repeat,
-    linear-gradient(0deg, transparent 0 47%, #d7d1c7 47% 52%, transparent 52%),
-    #a57758;
-}
-
-.mansionPortico::before {
-  position: absolute;
-  inset: auto -12% 100%;
-  height: 30%;
-  background: #d7d1c7;
-  clip-path: polygon(0 100%, 50% 0, 100% 100%, 0 100%, 16% 83%, 84% 83%, 50% 23%, 16% 83%);
-  content: "";
-}
-
-.mansionPortico::after {
-  position: absolute;
-  inset: auto -10% -4%;
-  height: 12%;
-  background: repeating-linear-gradient(#d7d1c7 0 2px, #898989 2px 3px);
-  clip-path: polygon(12% 0, 88% 0, 100% 100%, 0 100%);
-  content: "";
-}
-
-.building.sanctum {
-  --sanctum-scene-delay: -19s;
-  flex: 0 0 clamp(3rem, 10.5cqw, 9rem);
-  border-top: 3px solid #aca79a;
-  background:
-    linear-gradient(0deg, transparent 31%, #aaa396 31% 35%, transparent 35%),
-    repeating-linear-gradient(0deg, transparent 0 14px, #b8a99585 14px 15px),
-    linear-gradient(100deg, #534a50, #74615c 67%, #927265);
-}
-
-.building.sanctum::after {
-  inset: 8% 11% 4%;
-  background:
-    linear-gradient(#7e7266, #7e7266) 0 13% / 100% 1px no-repeat,
-    linear-gradient(#7e7266, #7e7266) 0 48% / 100% 1px no-repeat,
-    repeating-linear-gradient(90deg, transparent 0 4%, #292725 4% 11%, #786b5c 11% 13%, #312b26 13% 20%, transparent 20% 33.33%)
-      0 0 / 100% 21% no-repeat,
-    repeating-linear-gradient(90deg, transparent 0 4%, #312b26 4% 11%, #786b5c 11% 13%, #252726 13% 20%, transparent 20% 33.33%)
-      0 43% / 100% 21% no-repeat,
-    linear-gradient(#6d5344, #403633) 50% 100% / 20% 24% no-repeat;
-  opacity: 1;
-  animation: none;
-}
-
-.building.sanctum::before {
-  position: absolute;
-  z-index: 1;
-  inset: 8% 11% 4%;
-  background:
-    repeating-linear-gradient(90deg, transparent 0 4%, #efd4ff 4% 11%, transparent 11% 13%, #d8a5ff 13% 20%, transparent 20% 33.33%)
-      0 0 / 100% 21% no-repeat,
-    repeating-linear-gradient(90deg, transparent 0 4%, #e9c6ff 4% 11%, transparent 11% 13%, #efd4ff 13% 20%, transparent 20% 33.33%)
-      0 43% / 100% 21% no-repeat;
-  filter: drop-shadow(0 0 2px #c782ff) drop-shadow(0 0 5px #ad5bf7);
-  content: "";
-}
-
-.sanctumWindow::after {
-  position: absolute;
-  inset: 0;
-  border-radius: inherit;
-  background:
-    radial-gradient(ellipse at 86% 2%, transparent 0 64%, #58336f 66% 71%, transparent 73%),
-    radial-gradient(ellipse at 8% 9%, transparent 0 57%, #58336f 59% 64%, transparent 66%),
-    radial-gradient(circle, #f1c9ff, #ad5bf7);
-  box-shadow: 0 0 7px 2px #ba65ff;
-  content: "";
-}
-
-.building.sanctum::before,
-.sanctumWindow::after {
-  visibility: hidden;
-}
-
-.building.sanctum[data-sanctum-encounter]::before,
-.sanctum[data-sanctum-encounter] .sanctumWindow::after {
-  animation: sanctumFightLights var(--cameo-loop) steps(1, end) infinite;
-  animation-delay: var(--sanctum-scene-delay);
-}
-
-@keyframes sanctumFightLights {
-  0%, 28.45%, 28.9917%, 100% { visibility: hidden; }
-  28.125%, 28.57% { visibility: visible; }
-}
-
-.sanctumRoof {
-  position: absolute;
-  inset: auto -3% 100%;
-  height: 43%;
-  background: linear-gradient(110deg, #344749, #526456 65%, #74806a);
-  clip-path: polygon(0 100%, 12% 30%, 18% 30%, 18% 5%, 29% 5%, 29% 30%, 71% 30%, 71% 5%, 82% 5%, 82% 30%, 88% 30%, 100% 100%);
-}
-
-.sanctumWindow {
-  position: absolute;
-  bottom: 8%;
-  left: 50%;
-  translate: -50%;
-  width: min(39%, 2.35rem);
-  aspect-ratio: 1;
-  border: 2px solid #ac9674;
-  border-radius: 50%;
-  background:
-    radial-gradient(ellipse at 86% 2%, transparent 0 64%, #665039 66% 71%, transparent 73%),
-    radial-gradient(ellipse at 8% 9%, transparent 0 57%, #665039 59% 64%, transparent 66%),
-    radial-gradient(ellipse at 100% 110%, transparent 0 65%, #665039 67% 72%, transparent 74%),
-    radial-gradient(ellipse at 0 115%, transparent 0 61%, #665039 63% 68%, transparent 70%),
-    radial-gradient(circle at 42% 35%, #fff3bc, #e5b64f);
-}
-
-.sanctumPortal {
-  position: absolute;
-  z-index: 4;
-  bottom: 3%;
-  left: 2%;
-  width: clamp(1.2rem, 3cqw, 2.15rem);
-  height: clamp(1.6rem, 4.5cqw, 3.15rem);
-}
-
-.portalRing,
-.portalSparks {
-  position: absolute;
-  inset: 0;
-  border-radius: 50%;
-}
-
-.portalRing {
-  border: 2px solid #ffd28b;
-  background: radial-gradient(ellipse, #110d11 35%, #251713 75%, #59301f);
-  box-shadow: inset 0 0 5px #ff7b26, 0 0 5px #ff9e43, 0 0 12px #ff572f;
-  animation: sanctumPortalOpen var(--cameo-loop) ease-in-out infinite;
-  animation-delay: var(--sanctum-scene-delay);
-}
-
-.portalSparks {
-  z-index: 2;
-  inset: -30%;
-  background:
-    radial-gradient(circle at 23% 22%, #ffe6a2 0 2%, transparent 5%),
-    radial-gradient(circle at 76% 18%, #ff9c50 0 3%, transparent 6%),
-    radial-gradient(circle at 90% 56%, #ff7936 0 3%, transparent 6%),
-    radial-gradient(circle at 27% 82%, #ffd891 0 3%, transparent 6%),
-    radial-gradient(circle at 65% 88%, #ff8b43 0 2%, transparent 5%);
-  filter: drop-shadow(0 0 3px #ff722c);
-  animation: sanctumPortalSparks var(--cameo-loop) ease-out infinite;
-  animation-delay: var(--sanctum-scene-delay);
-}
-
-.portalCreature {
-  position: absolute;
-  z-index: 1;
-  left: 12%;
-  top: -16%;
-  width: 220%;
-  height: 114%;
-  opacity: 0;
-  transform-origin: left center;
-  background:
-    radial-gradient(circle at 66% 31%, #171110 0 4%, transparent 5%),
-    radial-gradient(ellipse 19% 18% at 66% 31%, #e98737 0 61%, #f2c180 63% 77%, #50412c 80% 97%, transparent 100%),
-    repeating-linear-gradient(128deg, transparent 0 4px, #a6966140 4px 5px),
-    linear-gradient(145deg, #998263, #5d6748 48%, #75433b 85%);
-  clip-path: polygon(
-    39% 23%, 44% 9%, 49% 15%, 55% 3%, 59% 10%, 71% 0%,
-    72% 8%, 82% 4%, 80% 11%, 92% 14%, 88% 22%, 91% 36%,
-    83% 47%, 96% 48%, 100% 61%, 91% 72%, 88% 65%, 93% 58%,
-    78% 60%, 83% 79%, 75% 96%, 65% 90%, 73% 79%, 63% 64%,
-    59% 84%, 44% 100%, 35% 93%, 48% 78%, 47% 63%,
-    31% 82%, 12% 84%, 4% 73%, 14% 71%, 18% 76%, 35% 58%,
-    23% 49%, 8% 55%, 0 47%, 21% 37%, 39% 42%
-  );
-  animation: sanctumCreature var(--cameo-loop) ease-in-out infinite;
-  animation-delay: var(--sanctum-scene-delay);
-}
-
-.portalBands {
-  position: absolute;
-  z-index: 3;
-  top: 16%;
-  left: 35%;
-  width: 180%;
-  height: 76%;
-  opacity: 0;
-  transform-origin: left center;
-  animation: sanctumBindings var(--cameo-loop) ease-in-out infinite;
-  animation-delay: var(--sanctum-scene-delay);
-}
-
-.portalBands::before,
-.portalBands::after {
-  position: absolute;
-  inset: 12% 0 28%;
-  border: 2px solid #ff9d3b;
-  border-radius: 50%;
-  box-shadow: inset 0 0 4px #ff6c26, 0 0 6px #ff871f;
-  transform: rotate(15deg);
-  content: "";
-}
-
-.portalBands::after {
-  inset: 33% 6% 9% 4%;
-  transform: rotate(-17deg);
-}
-
-@keyframes sanctumBindings {
-  0%, 26.65% { opacity: 0; transform: scaleX(0.1); }
-  27.15% { opacity: 1; transform: scaleX(1.3); }
-  27.75% { opacity: 1; transform: scaleX(0.45); }
-  28.125%, 100% { opacity: 0; transform: scaleX(0.1); }
-}
-
-@keyframes sanctumPortalOpen {
-  0%, 21.8%, 28.9917%, 100% { opacity: 0; transform: scale(0.15); }
-  22.6%, 28.125% { opacity: 1; transform: scale(1); }
-}
-
-@keyframes sanctumCreature {
-  0%, 22.6% { opacity: 0; transform: translateX(0) scale(0.08); }
-  23.9% { opacity: 1; transform: translate(26%, -8%) rotate(-8deg) scale(0.9); }
-  25.4% { opacity: 1; transform: translate(54%, -15%) rotate(4deg) scale(1); }
-  27.15% { opacity: 1; transform: translate(50%, -10%) rotate(-5deg) scale(1); }
-  28.125%, 100% { opacity: 0; transform: translate(0, 8%) rotate(-25deg) scale(0.08); }
-}
-
-@keyframes sanctumPortalSparks {
-  0%, 20%, 23.4667%, 24.9833%, 27.8%, 29.425%, 30.8333%, 100% { opacity: 0; transform: scale(0.7); }
-  23.9%, 28.2333% { opacity: 1; transform: scale(1.3); }
-  24.55%, 28.8833% { opacity: 0.25; transform: scale(1.7); }
-}
-
-.building.oscorp {
-  flex: 0 0 8cqw;
-  border: 0;
-  background:
-    repeating-linear-gradient(0deg, transparent 0 7px, #737c7b4d 7px 8px),
-    linear-gradient(100deg, #353646, #4a4b57 73%, #776473);
-  clip-path: polygon(
-    0 100%, 0 29%, 13% 29%, 13% 20%, 32% 20%, 32% 29%, 47% 25%,
-    62% 17%, 62% 12%, 71% 12%, 71% 1%, 74% 1%, 74% 11%,
-    92% 7%, 94% 4%, 98% 4%, 100% 100%
-  );
-}
-
-.building.oscorp::after {
-  inset: 35% 35% 7% 10%;
-  background:
-    repeating-linear-gradient(60deg, transparent 0 8px, #83bc72 8px 9px),
-    repeating-linear-gradient(-60deg, transparent 0 8px, #83bc72 8px 9px),
-    #263e3a;
-  border: 1px solid #77a873;
-  opacity: 0.8;
-  box-shadow: 0 0 0.6rem #68bc7050;
-}
-
-.oscorpSign {
-  position: absolute;
-  z-index: 1;
-  top: 32%;
-  left: 67%;
-  padding: 0.2rem 0.1rem;
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  color: #c7f1bb;
-  background: #30463e;
-  box-shadow: 0 0 5px #6bd17385;
-  font: bold clamp(0.45rem, 0.95cqw, 0.8rem) / 1 monospace;
-  text-transform: uppercase;
-}
-
-.building.fiskTower {
-  flex: 0 0 clamp(2.6rem, 8cqw, 7rem);
-  border: 0;
-  background: linear-gradient(105deg, #332c3b, #54434a 67%, #806457);
-  clip-path: polygon(
-    0 100%, 0 79%, 10% 79%, 10% 15%, 20% 15%, 20% 0,
-    80% 0, 80% 15%, 90% 15%, 90% 79%, 100% 79%, 100% 100%
-  );
-}
-
-.building.fiskTower::before {
-  position: absolute;
-  inset: 15% 10% 0;
-  border-top: 2px solid #a28270;
-  background: repeating-linear-gradient(90deg, #947666 0 2px, #443744 2px 8px);
-  content: "";
-}
-
-.building.fiskTower::after {
-  inset: 23% 34% 3%;
-  border-inline: 2px solid #a07f70;
-  background: repeating-linear-gradient(0deg, #545878 0 12px, #403540 12px 15px);
-  opacity: 1;
-}
-
-.northeasternSign {
-  position: absolute;
-  z-index: 1;
-  top: 0.35rem;
-  inset-inline: 0;
-  color: #ff5a68;
-  font: 800 clamp(0.8rem, 2cqw, 1.5rem) / 1 Georgia, serif;
-  text-align: center;
-  text-shadow: 0 0 0.4rem #d9345199;
-}
-
-.fiskSign {
-  position: absolute;
-  z-index: 1;
-  top: 6%;
-  inset-inline: 0;
-  color: #f8cf76;
-  font: 800 clamp(0.45rem, 1.1cqw, 0.9rem) / 1 monospace;
-  letter-spacing: 0.08em;
-  text-align: center;
-  text-shadow: 0 0 5px #e7aa6155;
-  text-transform: uppercase;
-}
-
-.mansionEncounter {
-  position: absolute;
-  z-index: 3;
-  inset: 0;
-  --sentinel-spacing: clamp(1.35rem, 5cqw, 3.8rem);
-  --power-core: #fff3fa;
-  --power-color: #ff76d4;
-  --power-haze: #fc4db58c;
-  animation: mansionRotation var(--cameo-loop) linear infinite;
-}
-
-@keyframes mansionRotation {
-  from { --encounter-cycle: start; }
-  to { --encounter-cycle: end; }
-}
-
-.sentinel,
-.gambit,
-.chargedCard,
-.cardBurst {
-  position: absolute;
-  bottom: 2%;
-  left: 50%;
-  translate: -50% 0;
-}
-
-.sentinel {
-  width: clamp(1.3rem, 3.7cqw, 2.35rem);
-  height: clamp(2.1rem, 6.1cqw, 3.85rem);
-  background:
-    radial-gradient(circle at 50% 32%, #fff0b7 0 6%, #f3a960 7%, transparent 9%),
-    linear-gradient(105deg, #3b1a603b, transparent 48%, #ffc0ec50),
-    linear-gradient(#c26cba 0 22%, #8065ca 22% 49%, #db75b3 49% 72%, #7156b1 72%);
-  clip-path: polygon(33% 3%, 62% 0, 73% 9%, 73% 20%, 91% 23%, 100% 37%, 95% 62%, 79% 63%, 76% 43%, 72% 60%, 76% 78%, 80% 100%, 56% 100%, 50% 72%, 43% 100%, 19% 100%, 25% 78%, 29% 60%, 24% 43%, 20% 63%, 5% 62%, 0 37%, 9% 23%, 28% 20%, 28% 9%);
-  animation: sentinelDescent var(--cameo-loop) ease-in-out infinite;
-}
-
-.sentinel:nth-child(1),
-.chargedCard:nth-child(4),
-.cardBurst:nth-child(6) { --target: calc(-1 * var(--sentinel-spacing)); }
-
-.sentinel:nth-child(2),
-.chargedCard:nth-child(5),
-.cardBurst:nth-child(7) { --target: var(--sentinel-spacing); }
-
-.gambit {
-  width: clamp(0.83rem, 1.3cqw, 1.05rem);
-  height: clamp(1.3rem, 2cqw, 1.62rem);
-  background: linear-gradient(110deg, #ad825c 0 44%, #a74e81 44% 66%, #342943 66%);
-  clip-path: polygon(38% 0, 59% 0, 68% 13%, 60% 23%, 77% 30%, 100% 23%, 100% 40%, 76% 46%, 63% 42%, 76% 95%, 58% 87%, 49% 68%, 42% 100%, 27% 100%, 34% 65%, 0 92%, 16% 38%, 31% 25%, 38% 20%);
-  animation: gambitEntrance var(--cameo-loop) linear infinite;
-}
-
-.chargedCard {
-  bottom: 15%;
-  width: 0.2rem;
-  height: 0.3rem;
-  background: var(--power-core);
-  box-shadow: 0 0 5px 2px var(--power-color);
-  animation: gambitCard var(--cameo-loop) linear infinite;
-}
-
-.cardBurst {
-  bottom: 17%;
-  width: 1.25rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, var(--power-core), var(--power-color) 28%, var(--power-haze) 49%, transparent 72%);
-  animation: gambitBurst var(--cameo-loop) ease-out infinite;
-}
-
-.mansionEncounter[data-hero="cyclops"] {
-  --power-core: #ffe1d8;
-  --power-color: #ff413b;
-  --power-haze: #ff38278c;
-}
-
-.mansionEncounter[data-hero="cyclops"] .gambit {
-  width: clamp(0.9rem, 1.4cqw, 1.12rem);
-  height: clamp(1.35rem, 2.1cqw, 1.7rem);
-  background: linear-gradient(#253d67 0 9%, #e4b858 9% 12%, #ff5246 12% 18%, #966b52 18% 23%, #2e5381 23% 52%, #d1a651 52% 62%, #314c7c 62%);
-}
-
-.mansionEncounter[data-hero="cyclops"] .chargedCard {
-  bottom: max(18%, 1.3rem);
-  width: var(--sentinel-spacing);
-  height: 2px;
-  transform-origin: left;
-  translate: 0 0;
-  animation-name: opticBeam;
-}
-
-.mansionEncounter[data-hero="cyclops"] .chargedCard:nth-child(4) {
-  visibility: hidden;
-}
-
-.mansionEncounter[data-hero="storm"] {
-  --power-core: #fff;
-  --power-color: #a6ddff;
-  --power-haze: #639cff9c;
-}
-
-.mansionEncounter[data-hero="storm"] .gambit {
-  background: linear-gradient(#f5f2ed 0 8%, #704631 8% 23%, #f7f5ef 23% 58%, #d9e3ef 58%);
-  clip-path: polygon(38% 0, 64% 0, 73% 13%, 61% 23%, 82% 28%, 100% 17%, 97% 42%, 83% 51%, 100% 95%, 66% 87%, 55% 69%, 43% 100%, 27% 100%, 33% 65%, 0 93%, 15% 40%, 30% 25%);
-}
-
-.mansionEncounter[data-hero="storm"] .chargedCard {
-  width: 0.65rem;
-  height: 3rem;
-  clip-path: polygon(55% 0, 89% 0, 58% 43%, 96% 43%, 17% 100%, 43% 56%, 10% 56%);
-  animation-name: skylineLightning;
-}
-
-.mansionEncounter[data-hero="professor-x"] {
-  --power-core: #f4f5ff;
-  --power-color: #b3abff;
-  --power-haze: #766bdc80;
-}
-
-.mansionEncounter[data-hero="professor-x"] .gambit {
-  background: linear-gradient(#d4a485 0 24%, #536054 24% 58%, #d5a547 58%);
-  clip-path: polygon(35% 0, 61% 0, 67% 20%, 58% 29%, 73% 38%, 77% 54%, 94% 64%, 100% 88%, 85% 100%, 20% 100%, 0 87%, 8% 62%, 23% 54%, 26% 36%, 38% 28%);
-}
-
-.mansionEncounter[data-hero="professor-x"] .chargedCard,
-.mansionEncounter[data-hero="jean-grey"] .chargedCard {
-  width: 1rem;
-  height: 1rem;
-  border: 1px solid var(--power-color);
-  border-radius: 50%;
-  background: transparent;
-  animation-name: psychicPulse;
-}
-
-.mansionEncounter[data-hero="jubilee"] {
-  --power-core: #fff9ab;
-  --power-color: #ff76c3;
-  --power-haze: #ac68fc8c;
-}
-
-.mansionEncounter[data-hero="jubilee"] .gambit {
-  background: linear-gradient(#453245 0 20%, #f2c65d 20% 56%, #66365d 56%);
-}
-
-.mansionEncounter[data-hero="jubilee"] .cardBurst {
-  background:
-    radial-gradient(circle at 28% 29%, #fbeb8a 0 8%, transparent 23%),
-    radial-gradient(circle at 73% 39%, #ff7dcc 0 8%, transparent 25%),
-    radial-gradient(circle at 53% 69%, #9db8ff 0 8%, transparent 25%);
-}
-
-.mansionEncounter[data-hero="jean-grey"] {
-  --power-core: #fff3bd;
-  --power-color: #ffae53;
-  --power-haze: #ff773b8c;
-}
-
-.mansionEncounter[data-hero="jean-grey"] .gambit {
-  background: linear-gradient(#b74c3e 0 22%, #4f8565 22% 58%, #d0a752 58%);
-}
-
-.mansionEncounter[data-hero="jean-grey"] .sentinel {
-  animation-name: telekineticLift;
-}
-
-.mansionEncounter[data-hero="nightcrawler"] {
-  --power-core: #ddd2fd;
-  --power-color: #7b61c1;
-  --power-haze: #4b316d9c;
-}
-
-.mansionEncounter[data-hero="nightcrawler"] .gambit {
-  background: linear-gradient(#3d4786 0 24%, #a53f50 24% 48%, #34365e 48%);
-  animation-name: nightcrawlerBamf;
-}
-
-.mansionEncounter[data-hero="nightcrawler"] .chargedCard { visibility: hidden; }
-
-.mansionEncounter[data-hero="wolverine"] {
-  --power-core: #fdf2d1;
-  --power-color: #d8ebfa;
-  --power-haze: #aecbdf90;
-}
-
-.mansionEncounter[data-hero="wolverine"] .gambit {
-  background: linear-gradient(#293749 0 14%, #efb945 14% 55%, #32506e 55% 70%, #efb945 70%);
-  animation-name: mansionLunge;
-}
-
-.mansionEncounter[data-hero="wolverine"] .chargedCard {
-  width: 0.8rem;
-  height: 0.65rem;
-  background: repeating-linear-gradient(135deg, transparent 0 2px, #e6f2ff 2px 3px, transparent 3px 4px);
-  box-shadow: none;
-  animation-name: skylineLightning;
-}
-
-.mansionEncounter[data-hero="iceman"] {
-  --power-core: #f0ffff;
-  --power-color: #87e4ff;
-  --power-haze: #479fd88c;
-}
-
-.mansionEncounter[data-hero="iceman"] .gambit {
-  background: linear-gradient(110deg, #eeffff, #8ddbf3 48%, #497ba0);
-}
-
-.mansionEncounter[data-hero="iceman"] .sentinel {
-  animation-name: sentinelFreeze;
-}
-
-.mansionEncounter[data-hero="rogue"] {
-  --power-core: #fff5c1;
-  --power-color: #a5d56d;
-  --power-haze: #69aa738c;
-}
-
-.mansionEncounter[data-hero="rogue"] .gambit {
-  background: linear-gradient(#f4e7dc 0 9%, #7b4a34 9% 23%, #48865b 23% 48%, #f2c754 48% 64%, #48865b 64%);
-  animation-name: mansionLunge;
-}
-
-.mansionEncounter[data-hero="rogue"] .chargedCard,
-.mansionEncounter[data-hero="magneto"] .chargedCard { visibility: hidden; }
-
-.mansionEncounter[data-hero="magneto"] {
-  --power-core: #f8edff;
-  --power-color: #c389ed;
-  --power-haze: #9e4dcc8c;
-}
-
-.mansionEncounter[data-hero="magneto"] .gambit {
-  background: linear-gradient(105deg, #733b83 0 38%, #a84463 39% 77%, #5b3a79 78%);
-}
-
-.mansionEncounter[data-hero="magneto"] .sentinel {
-  animation-name: magneticCrush;
-}
-
-@keyframes opticBeam {
-  0%, 55.8333%, 66.5667% { opacity: 0; transform: rotate(180deg) scaleX(0); }
-  66.8% { opacity: 1; transform: rotate(180deg) scaleX(1); }
-  67.5% { opacity: 1; transform: rotate(360deg) scaleX(1); }
-  67.7333%, 79.1667%, 100% { opacity: 0; transform: rotate(360deg) scaleX(0); }
-}
-
-@keyframes skylineLightning {
-  0%, 55.8333%, 66.8%, 67.2667%, 67.7333%, 79.1667%, 100% { opacity: 0; transform: translateX(var(--target)); }
-  67.0333%, 67.5% { opacity: 1; transform: translateX(var(--target)); }
-}
-
-@keyframes psychicPulse {
-  0%, 55.8333%, 66.5667% { opacity: 0; transform: scale(0.3); }
-  66.8% { opacity: 1; transform: scale(0.4); }
-  67.5% { opacity: 0.85; transform: translateX(var(--target)) scale(1.6); }
-  68.2%, 79.1667%, 100% { opacity: 0; transform: translateX(var(--target)) scale(2); }
-}
-
-@keyframes telekineticLift {
-  0%, 55.8333%, 62.1333% { opacity: 0; transform: translate(var(--target), -9rem); }
-  62.6% { opacity: 1; }
-  65.1667%, 66.5667% { opacity: 1; transform: translate(var(--target), 0); }
-  67.5% { opacity: 1; transform: translate(var(--target), -0.75rem) rotate(12deg); }
-  67.7333%, 79.1667%, 100% { opacity: 0; transform: translate(var(--target), -0.75rem) rotate(12deg); }
-}
-
-@keyframes sentinelFreeze {
-  0%, 55.8333%, 62.1333% { opacity: 0; transform: translate(var(--target), -9rem); }
-  62.6% { opacity: 1; }
-  65.1667%, 66.5667% { opacity: 1; transform: translateX(var(--target)); filter: none; }
-  67.5% { opacity: 1; transform: translateX(var(--target)); filter: brightness(1.8) drop-shadow(0 0 4px #8deaff); }
-  68.2%, 79.1667%, 100% { opacity: 0; transform: translateX(var(--target)); }
-}
-
-@keyframes magneticCrush {
-  0%, 55.8333%, 62.1333% { opacity: 0; transform: translate(var(--target), -9rem); }
-  62.6% { opacity: 1; }
-  65.1667%, 66.5667% { opacity: 1; transform: translateX(var(--target)); }
-  67.5% { opacity: 1; transform: translate(var(--target), -0.8rem) rotate(30deg) scale(0.35); }
-  67.9667%, 79.1667%, 100% { opacity: 0; transform: translate(var(--target), -0.8rem) scale(0.2); }
-}
+@media (prefers-reduced-motion: no-preference) {
+  .building::after {
+    animation: windowFlicker 13s -4s infinite;
+  }
 
-@keyframes mansionLunge {
-  0%, 55.8333%, 64.9333% { opacity: 0; transform: scale(0.75); }
-  65.8667%, 66.5667% { opacity: 1; transform: none; }
-  67.0333% { opacity: 1; transform: translateX(calc(-1 * var(--sentinel-spacing))) rotate(-22deg); }
-  67.5% { opacity: 1; transform: translateX(var(--sentinel-spacing)) rotate(22deg); }
-  68.6667%, 69.1333% { opacity: 1; transform: none; }
-  70.0667%, 79.1667%, 100% { opacity: 0; transform: scale(0.75); }
-}
-
-@keyframes nightcrawlerBamf {
-  0%, 55.8333%, 64.9333% { opacity: 0; transform: scale(0.75); }
-  65.8667%, 66.5667% { opacity: 1; transform: none; }
-  66.8% { opacity: 0; transform: none; }
-  67.0333% { opacity: 1; transform: translateX(calc(-1 * var(--sentinel-spacing))); }
-  67.2667% { opacity: 0; }
-  67.5% { opacity: 1; transform: translateX(var(--sentinel-spacing)); }
-  67.7333% { opacity: 0; }
-  68.6667%, 69.1333% { opacity: 1; transform: none; }
-  70.0667%, 79.1667%, 100% { opacity: 0; transform: scale(0.75); }
-}
-
-@keyframes sentinelDescent {
-  0%, 55.8333%, 62.1333% { opacity: 0; transform: translate(var(--target), -9rem); }
-  62.6% { opacity: 1; }
-  65.1667%, 67.5% { opacity: 1; transform: translate(var(--target), 0); }
-  67.7333%, 79.1667%, 100% { opacity: 0; transform: translate(var(--target), 0); }
-}
-
-@keyframes gambitEntrance {
-  0%, 55.8333%, 64.9333% { opacity: 0; transform: scale(0.75); }
-  65.8667%, 68.9% { opacity: 1; transform: scale(1); }
-  70.0667%, 79.1667%, 100% { opacity: 0; transform: scale(0.75); }
-}
-
-@keyframes gambitCard {
-  0%, 55.8333%, 66.5667% { opacity: 0; transform: translateX(0) rotate(0); }
-  66.8% { opacity: 1; transform: translateX(0) rotate(0); }
-  67.5% { opacity: 1; transform: translateX(var(--target)) rotate(240deg); }
-  67.7333%, 79.1667%, 100% { opacity: 0; transform: translateX(var(--target)) rotate(240deg); }
-}
-
-@keyframes gambitBurst {
-  0%, 55.8333%, 67.2667% { opacity: 0; transform: translateX(var(--target)) scale(0.15); }
-  67.6167% { opacity: 1; transform: translateX(var(--target)) scale(0.85); }
-  69.1333%, 79.1667%, 100% { opacity: 0; transform: translateX(var(--target)) scale(2.2); }
-}
-
-.building.dailyBugle {
-  flex: 0 0 8cqw;
-  border-top: 0;
-  clip-path: polygon(0 5%, 49% 0, 58% 0, 100% 6%, 97% 97%, 55% 100%, 3% 97%);
-  background:
-    linear-gradient(90deg, transparent 49%, #9b8577 49% 58%, transparent 58%),
-    repeating-linear-gradient(8deg, transparent 0 17px, #a8988e65 17px 19px)
-      left / 53% 100% no-repeat,
-    repeating-linear-gradient(-8deg, transparent 0 17px, #b2a09265 17px 19px)
-      right / 47% 100% no-repeat,
-    linear-gradient(90deg, #514450 0 53%, #7c605c 53%, #8e6c65 100%);
-}
+  .building:nth-child(3n)::after {
+    animation-duration: 17s;
+    animation-delay: -9s;
+  }
 
-.building.dailyBugle::after {
-  inset: 16% 8% 0;
-  background: radial-gradient(ellipse 1px 3px at center, #2b222a 90%, transparent)
-    0 0 / 7px 10px;
-  opacity: 0.75;
-  animation: none;
+  .building:nth-child(3n + 1)::after {
+    animation-duration: 19s;
+    animation-delay: -14s;
+  }
 }
 
-.bugleSign {
-  position: absolute;
-  z-index: 1;
-  top: 16%;
-  left: 54%;
-  translate: -50%;
-  writing-mode: vertical-rl;
-  text-orientation: upright;
-  color: #ff766e;
-  font: bold clamp(0.48rem, 1cqw, 0.85rem) / 1 monospace;
-  letter-spacing: 0.06em;
-  text-shadow: -0.7px 0.5px #69c8db99, 1px 1px #59202a, 0 0 5px #ff574c80;
-  text-transform: uppercase;
-  white-space: nowrap;
+@keyframes windowFlicker {
+  0%, 72%, 78%, 100% { opacity: 0.6; }
+  73%, 76% { opacity: 0.12; }
+  74% { opacity: 0.34; }
 }
 
 .ironMan {
@@ -1164,14 +242,7 @@
 .ironManArmor {
   position: absolute;
   inset: 0;
-  background:
-    radial-gradient(circle at 50% 35%, #e2fbff 0 5%, #7bcfe8 6% 8%, transparent 10%),
-    radial-gradient(ellipse 15% 10% at 51% 13%, #ffdc87 0 60%, #d99a43 66% 89%, transparent 100%),
-    radial-gradient(ellipse 15% 9% at 23% 29%, #ffcb66 0 55%, #db8d36 65% 88%, transparent 100%),
-    radial-gradient(ellipse 15% 9% at 78% 29%, #ffd47a 0 55%, #db8d36 65% 88%, transparent 100%),
-    radial-gradient(ellipse 12% 15% at 35% 68%, #ffd373 0 65%, #cb8533 72% 90%, transparent 100%),
-    radial-gradient(ellipse 12% 15% at 63% 68%, #ffe097 0 65%, #d29541 72% 90%, transparent 100%),
-    linear-gradient(108deg, #641e37, #df4654 47%, #a32644 76%, #5b203a);
+  background: #0c0d14;
   clip-path: polygon(
     37% 4%, 49% 0, 64% 4%, 70% 13%, 66% 21%, 83% 24%,
     95% 36%, 100% 51%, 90% 55%, 78% 45%, 71% 36%, 66% 58%,
@@ -1180,249 +251,6 @@
     24% 73%, 34% 57%, 30% 37%, 22% 49%, 9% 55%, 2% 49%,
     8% 34%, 18% 25%, 36% 21%, 32% 13%
   );
-}
-
-.ironMan::after {
-  position: absolute;
-  top: 95%;
-  left: 27%;
-  width: 46%;
-  height: 55%;
-  background: linear-gradient(#e5faff, #6dc7ff88 38%, transparent);
-  clip-path: polygon(0 0, 32% 0, 22% 85%, 56% 0, 100% 0, 69% 100%);
-  content: "";
-}
-
-.bugleFault {
-  animation: bugleOutage 11s linear infinite;
-}
-
-.sanctumSmoke {
-  position: absolute;
-  bottom: 139%;
-  left: 74%;
-  width: 0.8rem;
-  aspect-ratio: 1;
-  border-radius: 50%;
-  background: radial-gradient(circle, #d0c1d7b3, #a49ab46b 50%, transparent 72%);
-  opacity: 0;
-  animation: sanctumSmoke var(--cameo-loop) linear infinite;
-  animation-delay: var(--sanctum-scene-delay);
-}
-
-.avengersEmblem,
-.baxterEmblem,
-.bugleSign,
-.sanctumWindow {
-  animation: landmarkGlow 7s ease-in-out infinite;
-  box-shadow: 0 0 0.5rem var(--landmark-glow);
-}
-
-.avengersEmblem {
-  --landmark-glow: #73c7ef85;
-}
-
-.baxterEmblem {
-  --landmark-glow: #92c9ec85;
-  animation-delay: -2s;
-}
-
-.bugleSign {
-  --landmark-glow: transparent;
-  animation-delay: -4s;
-}
-
-.sanctumWindow {
-  --landmark-glow: #ffd46b99;
-  animation: sanctumAmberFlicker 8s ease-in-out infinite;
-}
-
-@keyframes sanctumAmberFlicker {
-  0%, 45%, 55%, 100% { box-shadow: 0 0 0.55rem 0.12rem #ffd35a8c; }
-  49%, 78% { box-shadow: 0 0 0.2rem #ffd35a55; }
-}
-
-@keyframes bugleOutage {
-  0%, 67%, 71%, 88%, 100% {
-    color: #ff766e;
-    text-shadow: -0.7px 0.5px #69c8db99, 1px 1px #59202a, 0 0 5px #ff574c80;
-  }
-  69%, 73%, 86% {
-    color: #9b5753;
-    text-shadow: 1px 1px #59202a;
-  }
-}
-
-@keyframes sanctumSmoke {
-  0%, 20%, 28.45% { opacity: 0; transform: translate(0, 0) scale(0.4); }
-  28.9917% { opacity: 0.65; }
-  30.725%, 30.8333%, 100% { opacity: 0; transform: translate(1rem, -2.3rem) scale(2.2); }
-}
-
-@keyframes landmarkGlow {
-  0%, 36%, 44%, 100% { opacity: 1; }
-  40%, 78% { opacity: 0.65; }
-}
-
-@keyframes windows {
-  0%, 45%, 53% { opacity: 0.22; }
-  49%, 100% { opacity: 0.68; }
-}
-
-.bifrost {
-  position: absolute;
-  top: 48.7%;
-  left: 94%;
-  z-index: 2;
-}
-
-.bifrostBeam {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: clamp(0.8rem, 2cqw, 1.5rem);
-  height: 22rem;
-  translate: -50% 0;
-  transform-origin: bottom;
-  background: linear-gradient(90deg, #ea4f68, #ffca71, #a5f4bd, #86ccff, #ba9cfb);
-  mask-image: linear-gradient(transparent, #000 80%);
-  animation: bifrostBeam var(--cameo-loop) linear infinite;
-}
-
-.thor {
-  position: absolute;
-  bottom: 0;
-  left: 0;
-  width: clamp(0.9rem, 1.5cqw, 1.45rem);
-  height: clamp(1.3rem, 2.1cqw, 1.95rem);
-  translate: -50% 0;
-  animation: thorArrival var(--cameo-loop) linear infinite;
-}
-
-.thorCape {
-  position: absolute;
-  inset: 31% 46% 9% -34%;
-  background: linear-gradient(140deg, #b7505b, #692f40 35%, #282438 86%);
-  clip-path: polygon(100% 0, 95% 45%, 82% 80%, 61% 100%, 42% 84%, 25% 86%, 18% 66%, 0 62%, 8% 31%, 31% 47%, 62% 35%);
-}
-
-.thorArmor {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 52% 43%, #ceb483 0 5%, transparent 7%),
-    radial-gradient(circle at 72% 43%, #ceb483 0 5%, transparent 7%),
-    linear-gradient(#b88968 0 32%, #454857 32% 60%, #262b37 60%);
-  clip-path: polygon(
-    25% 3%, 40% 3%, 40% 23%, 46% 32%, 53% 30%, 51% 22%,
-    56% 15%, 69% 15%, 75% 22%, 73% 31%, 83% 36%, 93% 54%,
-    100% 57%, 96% 66%, 85% 63%, 75% 51%, 71% 61%, 89% 97%,
-    74% 100%, 57% 75%, 40% 100%, 24% 99%, 41% 61%, 39% 39%,
-    29% 26%
-  );
-}
-
-.thorAxe {
-  position: absolute;
-  left: 30%;
-  top: 2%;
-  width: 85%;
-  height: 2px;
-  rotate: -29deg;
-  transform-origin: 0 center;
-  background: #80634c;
-}
-
-.thorAxe::after {
-  position: absolute;
-  right: -15%;
-  top: 50%;
-  translate: 0 -50%;
-  width: 43%;
-  aspect-ratio: 0.9;
-  background: linear-gradient(110deg, #d9dfe7, #687581);
-  clip-path: polygon(0 0, 66% 14%, 70% 37%, 100% 35%, 100% 74%, 66% 69%, 59% 91%, 8% 100%, 22% 62%, 22% 39%);
-  content: "";
-}
-
-@keyframes bifrostBeam {
-  0%, 40%, 51.8%, 53.6%, 60%, 100% { opacity: 0; }
-  52.2%, 52.8% { opacity: 0.9; }
-  53.2% { opacity: 0.35; }
-}
-
-@keyframes thorArrival {
-  0%, 40%, 52% { opacity: 0; transform: translateY(-12rem); }
-  52.2% { opacity: 1; transform: translateY(-10rem); }
-  52.8%, 54.4% { opacity: 1; transform: translateY(0); }
-  54.8%, 60%, 100% { opacity: 0; transform: translateY(0); }
-}
-
-.jeffChase {
-  position: absolute;
-  z-index: 5;
-  left: 0;
-  bottom: var(--street-height);
-  width: 5rem;
-  height: 1.85rem;
-  visibility: hidden;
-  animation: jeffDash var(--cameo-loop) linear infinite;
-}
-
-.jeff,
-.deadpool {
-  position: absolute;
-  bottom: 0;
-  transform-origin: center bottom;
-}
-
-.jeff {
-  right: 0;
-  width: 1.8rem;
-  height: 0.95rem;
-  background:
-    radial-gradient(circle at 81% 48%, #17273e 0 4%, transparent 5%),
-    linear-gradient(#609ac1 0 65%, #c2d4d9 66%);
-  clip-path: polygon(
-    0 31%, 23% 43%, 36% 24%, 44% 0, 52% 29%, 76% 24%,
-    91% 35%, 100% 53%, 96% 67%, 87% 72%, 83% 96%, 68% 96%,
-    69% 77%, 48% 82%, 42% 100%, 28% 97%, 32% 74%, 15% 62%
-  );
-  animation: jeffGallop 240ms ease-in-out infinite alternate;
-}
-
-.deadpool {
-  left: 0.75rem;
-  width: 1.25rem;
-  height: 1.75rem;
-  background:
-    radial-gradient(ellipse 7% 4% at 72% 18%, #fff1eb 0 45%, #24212f 48% 100%, transparent 110%),
-    linear-gradient(120deg, #211b2b 20%, #d84955 24% 61%, #902d4a 76%, #261e31 79%);
-  clip-path: polygon(
-    51% 5%, 66% 0, 80% 5%, 83% 16%, 75% 25%, 70% 31%,
-    81% 37%, 98% 32%, 100% 41%, 82% 49%, 64% 45%, 59% 63%,
-    80% 73%, 94% 97%, 80% 100%, 67% 83%, 49% 77%, 33% 91%,
-    14% 98%, 7% 89%, 29% 78%, 38% 61%, 44% 45%, 18% 39%,
-    0 48%, 0 38%, 16% 30%, 44% 32%, 56% 26%, 48% 18%
-  );
-  animation: deadpoolStride 300ms ease-in-out infinite alternate;
-}
-
-@keyframes jeffGallop {
-  from { transform: rotate(2deg) scaleX(0.96); }
-  to { transform: rotate(-3deg) scaleX(1.05); }
-}
-
-@keyframes deadpoolStride {
-  from { transform: rotate(8deg) scaleX(0.92); }
-  to { transform: rotate(3deg) scaleX(1.06); }
-}
-
-@keyframes jeffDash {
-  0%, 47% { visibility: hidden; transform: translateX(-110%); }
-  47.01% { visibility: visible; transform: translateX(-110%); }
-  49% { visibility: visible; transform: translateX(102cqw); }
-  49.01%, 100% { visibility: hidden; transform: translateX(102cqw); }
 }
 
 .spiderSwing {
@@ -1454,23 +282,10 @@
 .webSocket {
   position: absolute;
   z-index: 3;
+  top: 2px;
+  left: 50%;
   width: 0;
   height: 0;
-}
-
-.avengersWebSocket {
-  top: calc(38% + var(--emblem-size) / 2);
-  left: calc(17% + var(--emblem-size) / 2);
-}
-
-.baxterWebSocket {
-  top: calc(12% + var(--emblem-size) / 2);
-  left: 50%;
-}
-
-.bugleWebSocket {
-  top: calc(16% + 0.3rem);
-  left: 54%;
 }
 
 .spiderMan {
@@ -1481,166 +296,13 @@
   height: 1.08rem;
   translate: -50% 0;
   transform-origin: top center;
-  background:
-    radial-gradient(ellipse 5% 4% at 65% 24%, #fff5ed 0 65%, #59253e 75% 100%, transparent 110%),
-    radial-gradient(ellipse 5% 4% at 75% 23%, #fff5ed 0 65%, #59253e 75% 100%, transparent 110%),
-    linear-gradient(#fa5157 0 43%, #3f76cb 44% 70%, #e84152 71%);
+  background: #0c0d14;
   clip-path: polygon(
     45% 0, 54% 0, 57% 20%, 69% 15%, 79% 20%, 77% 31%, 66% 37%,
     60% 48%, 74% 49%, 86% 68%, 100% 69%, 98% 80%, 78% 80%,
     62% 67%, 48% 71%, 40% 90%, 23% 100%, 17% 91%, 29% 80%,
     31% 62%, 41% 48%, 25% 47%, 8% 57%, 0 50%, 21% 34%, 43% 32%
   );
-}
-
-.torchShow {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + clamp(0.75rem, 2cqw, 1.5rem));
-  translate: -72% 0;
-  width: clamp(3rem, 8cqw, 6rem);
-  aspect-ratio: 1;
-}
-
-.torchTrail {
-  position: absolute;
-  inset: 0;
-  filter: drop-shadow(0 0 3px #ff692e9c);
-  animation: torchTrailFade var(--cameo-loop) linear infinite;
-}
-
-.torchTrail span {
-  position: absolute;
-  height: clamp(5px, 0.8cqw, 9px);
-  background:
-    radial-gradient(ellipse at 21% 63%, #fff5b6 0 4%, transparent 22%),
-    radial-gradient(ellipse at 73% 62%, #fff0a0 0 4%, transparent 19%),
-    linear-gradient(0deg, #bc3927, #ff7d26 42%, #ffb544 70%, #ef5027);
-  clip-path: polygon(
-    0 43%, 7% 52%, 13% 9%, 17% 39%, 23% 26%, 29% 51%, 36% 12%,
-    42% 44%, 52% 31%, 58% 0, 63% 40%, 72% 22%, 77% 45%, 86% 5%,
-    91% 35%, 100% 44%, 100% 73%, 94% 70%, 85% 93%, 76% 76%,
-    65% 96%, 55% 75%, 45% 91%, 33% 72%, 25% 100%, 16% 72%, 0 77%
-  );
-  transform-origin: left center;
-  translate: 0 -45%;
-}
-
-.torchTrail span:nth-child(1) {
-  left: 72%;
-  top: 86%;
-  width: 77%;
-  rotate: -90deg;
-  animation: torchUpright var(--cameo-loop) linear infinite;
-}
-
-.torchTrail span:nth-child(2) {
-  left: 72%;
-  top: 9%;
-  width: 74.3%;
-  rotate: 136.4deg;
-  animation: torchSlant var(--cameo-loop) linear infinite;
-}
-
-.torchTrail span:nth-child(3) {
-  left: 18%;
-  top: 60%;
-  width: 74%;
-  animation: torchCrossbar var(--cameo-loop) linear infinite;
-}
-
-.torch {
-  position: absolute;
-  width: clamp(0.42rem, 0.9cqw, 0.7rem);
-  height: clamp(0.7rem, 1.45cqw, 1.05rem);
-  translate: -50% -75%;
-  filter: drop-shadow(0 0 2px #ffac35) drop-shadow(0 0 4px #ff5823);
-  animation: torchFlight var(--cameo-loop) linear infinite;
-}
-
-.torch::before,
-.torch::after {
-  position: absolute;
-  content: "";
-}
-
-.torch::before {
-  inset: 0;
-  z-index: 1;
-  background: linear-gradient(#fff7bf, #ffd06a 47%, #f97528);
-  clip-path: polygon(
-    38% 4%, 50% 0, 63% 6%, 67% 16%, 60% 22%, 76% 25%,
-    92% 18%, 100% 25%, 79% 38%, 67% 35%, 62% 55%, 73% 71%,
-    79% 94%, 66% 99%, 57% 77%, 49% 67%, 44% 81%, 36% 100%,
-    24% 95%, 29% 78%, 35% 56%, 32% 35%, 20% 42%, 5% 51%,
-    0 42%, 18% 29%, 39% 23%, 33% 15%
-  );
-}
-
-.torch::after {
-  inset: 22% -15% -45%;
-  background: linear-gradient(#fff2a8, #ff8a24 38%, #ed3f24ad 70%, transparent);
-  clip-path: polygon(
-    39% 0, 68% 0, 82% 33%, 99% 20%, 88% 59%, 75% 88%,
-    68% 68%, 51% 100%, 42% 74%, 25% 94%, 24% 63%, 6% 71%, 21% 29%
-  );
-  transform-origin: center 22%;
-  animation: torchFlame 850ms ease-in-out infinite alternate;
-}
-
-@keyframes torchFlame {
-  from { transform: scale(0.9, 0.92) skewX(-4deg); }
-  to { transform: scale(1.04, 1.1) skewX(4deg); }
-}
-
-.torchSmoke {
-  position: absolute;
-  inset: 0;
-  background:
-    radial-gradient(circle at 72% 16%, #c7b3aa90 0 2%, transparent 6%),
-    radial-gradient(circle at 49% 39%, #c7b3aa80 0 3%, transparent 7%),
-    radial-gradient(circle at 23% 60%, #c7b3aa80 0 2%, transparent 6%),
-    radial-gradient(circle at 82% 61%, #c7b3aa90 0 3%, transparent 7%),
-    radial-gradient(circle at 72% 81%, #c7b3aa80 0 2%, transparent 6%);
-  animation: torchSmokeDrift var(--cameo-loop) linear infinite;
-}
-
-@keyframes torchFlight {
-  0%, 8.3333%, 12.925% { left: 72%; top: 112%; opacity: 0; rotate: 0deg; }
-  13.5583% { left: 72%; top: 86%; opacity: 1; rotate: 0deg; animation-timing-function: ease-in-out; }
-  14.35% { left: 72%; top: 9%; opacity: 1; rotate: -55deg; animation-timing-function: ease-in-out; }
-  15.1417% { left: 18%; top: 60%; opacity: 1; rotate: 50deg; animation-timing-function: ease-in-out; }
-  15.9333% { left: 92%; top: 60%; opacity: 1; rotate: 85deg; animation-timing-function: ease-in-out; }
-  16.4083% { left: 86%; top: 84%; opacity: 1; rotate: 160deg; }
-  17.5167% { left: 72%; top: 125%; opacity: 1; rotate: 185deg; }
-  17.675%, 24.1667%, 100% { left: 72%; top: 125%; opacity: 0; rotate: 185deg; }
-}
-
-@keyframes torchUpright {
-  0%, 8.3333%, 13.5583% { scale: 0 1; animation-timing-function: ease-in-out; }
-  14.35%, 24.1667%, 100% { scale: 1; }
-}
-
-@keyframes torchSlant {
-  0%, 8.3333%, 14.35% { scale: 0 1; animation-timing-function: ease-in-out; }
-  15.1417%, 24.1667%, 100% { scale: 1; }
-}
-
-@keyframes torchCrossbar {
-  0%, 8.3333%, 15.1417% { scale: 0 1; animation-timing-function: ease-in-out; }
-  15.9333%, 24.1667%, 100% { scale: 1; }
-}
-
-@keyframes torchTrailFade {
-  0%, 8.3333%, 17.5167% { opacity: 1; filter: drop-shadow(0 0 3px #ff692e9c); }
-  18.3083% { opacity: 0.65; filter: grayscale(1) blur(1px); }
-  19.1%, 24.1667%, 100% { opacity: 0; filter: grayscale(1) blur(3px); }
-}
-
-@keyframes torchSmokeDrift {
-  0%, 8.3333%, 18.4667% { opacity: 0; transform: translate(0, 0); }
-  19.1% { opacity: 0.65; }
-  21.1583%, 24.1667%, 100% { opacity: 0; transform: translate(0.8rem, -1.4rem) scale(1.25); }
 }
 
 @keyframes ironManFlight {
@@ -1652,24 +314,8 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .building[data-flicker]::after { animation: none; }
-  .avengersEmblem,
-  .baxterEmblem,
-  .bugleSign,
-  .bugleFault,
-  .building.sanctum::after,
-  .building.sanctum::before,
-  .sanctumWindow::after,
-  .sanctumSmoke,
-  .sanctumWindow { animation: none; }
-  .ironMan { display: none; }
-  .watcher { display: none; }
-  .jeffChase { display: none; }
-  .bifrost { display: none; }
-  .sanctumPortal { display: none; }
-  .building.sanctum[data-sanctum-encounter]::before,
-  .sanctum[data-sanctum-encounter] .sanctumWindow::after { animation: none; }
-  .mansionEncounter { display: none; }
-  .spiderSwing { display: none; }
-  .torchShow { display: none; }
+  .ironMan,
+  .spiderSwing {
+    display: none;
+  }
 }
